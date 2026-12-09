@@ -26,6 +26,8 @@
 <link rel="preload" href="{{base}}assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{base}}assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{base}}assets/site.css?v={{rev}}">
+<!-- The English root follows the browser's language unless the visitor picked one (epiak-site.lang); English when it is none of the three. -->
+<script>try{if("{{code}}"==="en"){var c=localStorage.getItem("epiak-site.lang");if(!c){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];for(var i=0;i<ls.length&&!c;i++){var l=(ls[i]||"").toLowerCase().slice(0,2);if(l==="en"||l==="pt"||l==="es")c=l}}if(c==="pt"||c==="es")location.replace(c+"/"+location.hash)}}catch(e){}</script>
 <script>try{var t=localStorage.getItem("epiak-site.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body>

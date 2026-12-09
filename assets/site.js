@@ -22,6 +22,11 @@
     var t = ev.target.closest ? ev.target.closest("button, a") : null;
     if (!t) return;
 
+    if (t.tagName === "A" && t.hasAttribute("hreflang")) {
+      // A language picked by hand wins over the browser's from now on (the English root reads it).
+      try { localStorage.setItem("epiak-site.lang", t.getAttribute("hreflang").slice(0, 2).toLowerCase()); } catch (e) {}
+      return;
+    }
     if (t.hasAttribute("data-theme-set")) {
       var next = t.getAttribute("data-theme-set");
       try { if (next === "system") localStorage.removeItem(KEY); else localStorage.setItem(KEY, next); } catch (e) {}
