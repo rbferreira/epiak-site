@@ -25,7 +25,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=0cf7eca756">
+<link rel="stylesheet" href="../assets/site.css?v=8fde51696d">
 <!-- The English root follows the browser's language unless the visitor picked one (epiak-site.lang); English when it is none of the three. -->
 <script>try{if("es"==="en"){var c=localStorage.getItem("epiak-site.lang");if(!c){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];for(var i=0;i<ls.length&&!c;i++){var l=(ls[i]||"").toLowerCase().slice(0,2);if(l==="en"||l==="pt"||l==="es")c=l}}if(c==="pt"||c==="es")location.replace(c+"/"+location.hash)}}catch(e){}</script>
 <script>try{var t=localStorage.getItem("epiak-site.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
@@ -163,42 +163,29 @@
     <p class="lead">Las pantallas del demo, con datos inventados, en el tema claro y en el oscuro. Haz clic en una pantalla para ampliarla. La interfaz de Epiak no tiene español, así que se muestran en inglés.</p>
     <div class="gal-tools">
       <div class="seg" role="group" aria-label="Tema de las pantallas"><button type="button" data-gal-theme="light" aria-pressed="true">Claro</button><button type="button" data-gal-theme="dark" aria-pressed="false">Oscuro</button></div>
-      <div class="gal-steps"><button type="button" data-gal-step="-1" aria-label="Pantalla anterior">←</button><button type="button" data-gal-step="1" aria-label="Pantalla siguiente">→</button></div>
     </div>
-    <div class="gal" data-gal tabindex="0" role="region" aria-label="Míralo antes de instalarlo.">
-        <figure class="gal-item">
-          <button class="gal-open" type="button" data-gal-open="0" aria-label="Ampliar: Vista general"><img data-shot="../assets/shots/overview-en-" src="../assets/shots/overview-en-light-1440.webp" width="1440" height="900" alt="Vista general" loading="lazy"></button>
-          <figcaption><b>Vista general</b> Lo que está caído ahora, la nota de salud de la red y la línea de tiempo, en una sola pantalla.</figcaption>
-        </figure>
-        <figure class="gal-item">
-          <button class="gal-open" type="button" data-gal-open="1" aria-label="Ampliar: Un incidente"><img data-shot="../assets/shots/incident-en-" src="../assets/shots/incident-en-light-1440.webp" width="1440" height="900" alt="Un incidente" loading="lazy"></button>
-          <figcaption><b>Un incidente</b> La causa probable con los hechos citados, lo que se vio afectado y lo que lo resolvió la última vez.</figcaption>
-        </figure>
-        <figure class="gal-item">
-          <button class="gal-open" type="button" data-gal-open="2" aria-label="Ampliar: Hosts"><img data-shot="../assets/shots/hosts-en-" src="../assets/shots/hosts-en-light-1440.webp" width="1440" height="900" alt="Hosts" loading="lazy"></button>
-          <figcaption><b>Hosts</b> Cada máquina con CPU, memoria y disco, primero lo que necesita atención.</figcaption>
-        </figure>
-        <figure class="gal-item">
-          <button class="gal-open" type="button" data-gal-open="3" aria-label="Ampliar: La página de un host"><img data-shot="../assets/shots/host-en-" src="../assets/shots/host-en-light-1440.webp" width="1440" height="900" alt="La página de un host" loading="lazy"></button>
-          <figcaption><b>La página de un host</b> Paquete, salud, temperatura, previsión de disco, comprobaciones de salud y gráficos de una máquina.</figcaption>
-        </figure>
-        <figure class="gal-item">
-          <button class="gal-open" type="button" data-gal-open="4" aria-label="Ampliar: Mapa de la red"><img data-shot="../assets/shots/map-en-" src="../assets/shots/map-en-light-1440.webp" width="1440" height="900" alt="Mapa de la red" loading="lazy"></button>
-          <figcaption><b>Mapa de la red</b> La red como un árbol: cada host bajo lo que lo aloja o de lo que depende.</figcaption>
-        </figure>
-        <figure class="gal-item">
-          <button class="gal-open" type="button" data-gal-open="5" aria-label="Ampliar: Contenedores"><img data-shot="../assets/shots/containers-en-" src="../assets/shots/containers-en-light-1440.webp" width="1440" height="900" alt="Contenedores" loading="lazy"></button>
-          <figcaption><b>Contenedores</b> Todos los contenedores de todos los hosts, primero los que necesitan atención.</figcaption>
-        </figure>
-        <figure class="gal-item">
-          <button class="gal-open" type="button" data-gal-open="6" aria-label="Ampliar: Insights"><img data-shot="../assets/shots/insights-en-" src="../assets/shots/insights-en-light-1440.webp" width="1440" height="900" alt="Insights" loading="lazy"></button>
-          <figcaption><b>Insights</b> Cómo se comportaron los incidentes en el período, frente al anterior.</figcaption>
-        </figure>
-        <figure class="gal-item">
-          <button class="gal-open" type="button" data-gal-open="7" aria-label="Ampliar: Disponibilidad"><img data-shot="../assets/shots/availability-en-" src="../assets/shots/availability-en-light-1440.webp" width="1440" height="900" alt="Disponibilidad" loading="lazy"></button>
-          <figcaption><b>Disponibilidad</b> Cuánto tiempo estuvo arriba cada host y cada comprobación, con informe en PDF o CSV.</figcaption>
-        </figure>
+  </div>
+  <div class="ring" data-ring tabindex="0" role="region" aria-roledescription="carousel" aria-label="Míralo antes de instalarlo.">
+    <div class="ring-stage">
+      <div class="ring-camera">
+        <div class="ring-rot">
+          <figure class="ring-card" data-i="0" data-t="Vista general" data-d="Lo que está caído ahora, la nota de salud de la red y la línea de tiempo, en una sola pantalla."><img data-shot="../assets/shots/overview-en-" src="../assets/shots/overview-en-light-1440.webp" width="1440" height="900" alt="Vista general" draggable="false"></figure>
+          <figure class="ring-card" data-i="1" data-t="Un incidente" data-d="La causa probable con los hechos citados, lo que se vio afectado y lo que lo resolvió la última vez."><img data-shot="../assets/shots/incident-en-" src="../assets/shots/incident-en-light-1440.webp" width="1440" height="900" alt="Un incidente" draggable="false"></figure>
+          <figure class="ring-card" data-i="2" data-t="Hosts" data-d="Cada máquina con CPU, memoria y disco, primero lo que necesita atención."><img data-shot="../assets/shots/hosts-en-" src="../assets/shots/hosts-en-light-1440.webp" width="1440" height="900" alt="Hosts" draggable="false"></figure>
+          <figure class="ring-card" data-i="3" data-t="La página de un host" data-d="Paquete, salud, temperatura, previsión de disco, comprobaciones de salud y gráficos de una máquina."><img data-shot="../assets/shots/host-en-" src="../assets/shots/host-en-light-1440.webp" width="1440" height="900" alt="La página de un host" draggable="false"></figure>
+          <figure class="ring-card" data-i="4" data-t="Mapa de la red" data-d="La red como un árbol: cada host bajo lo que lo aloja o de lo que depende."><img data-shot="../assets/shots/map-en-" src="../assets/shots/map-en-light-1440.webp" width="1440" height="900" alt="Mapa de la red" draggable="false"></figure>
+          <figure class="ring-card" data-i="5" data-t="Contenedores" data-d="Todos los contenedores de todos los hosts, primero los que necesitan atención."><img data-shot="../assets/shots/containers-en-" src="../assets/shots/containers-en-light-1440.webp" width="1440" height="900" alt="Contenedores" draggable="false"></figure>
+          <figure class="ring-card" data-i="6" data-t="Insights" data-d="Cómo se comportaron los incidentes en el período, frente al anterior."><img data-shot="../assets/shots/insights-en-" src="../assets/shots/insights-en-light-1440.webp" width="1440" height="900" alt="Insights" draggable="false"></figure>
+          <figure class="ring-card" data-i="7" data-t="Disponibilidad" data-d="Cuánto tiempo estuvo arriba cada host y cada comprobación, con informe en PDF o CSV."><img data-shot="../assets/shots/availability-en-" src="../assets/shots/availability-en-light-1440.webp" width="1440" height="900" alt="Disponibilidad" draggable="false"></figure>
+        </div>
+      </div>
     </div>
+    <button class="ring-arrow ring-prev" type="button" data-ring-step="-1" aria-label="Pantalla anterior">←</button>
+    <button class="ring-arrow ring-next" type="button" data-ring-step="1" aria-label="Pantalla siguiente">→</button>
+  </div>
+  <div class="wrap">
+    <div class="ring-capline"><p class="ring-cap" aria-live="polite"><span class="ring-count">01 / 08</span> <b></b> <span class="ring-desc"></span></p><button class="ring-open" type="button" data-ring-open>Ampliar <span aria-hidden="true">↗</span></button></div>
+    <div class="ring-tabs" role="group" aria-label="Míralo antes de instalarlo."><button type="button" data-ring-go="0" aria-pressed="true">Vista general</button><button type="button" data-ring-go="1" aria-pressed="false">Un incidente</button><button type="button" data-ring-go="2" aria-pressed="false">Hosts</button><button type="button" data-ring-go="3" aria-pressed="false">La página de un host</button><button type="button" data-ring-go="4" aria-pressed="false">Mapa de la red</button><button type="button" data-ring-go="5" aria-pressed="false">Contenedores</button><button type="button" data-ring-go="6" aria-pressed="false">Insights</button><button type="button" data-ring-go="7" aria-pressed="false">Disponibilidad</button></div>
   </div>
   <dialog class="lightbox" id="lightbox" aria-labelledby="lb-cap">
     <div class="lb-bar"><p id="lb-cap"></p><div class="seg" role="group" aria-label="Tema de las pantallas"><button type="button" data-gal-theme="light" aria-pressed="true">Claro</button><button type="button" data-gal-theme="dark" aria-pressed="false">Oscuro</button></div><button class="lb-close" type="button" aria-label="Cerrar">✕</button></div>
@@ -371,6 +358,6 @@ curl -fsSL https://epiak-project.rafalab.dev/demo.sh | sh</code></pre>
   <div class="wrap" style="margin-top:14px"><small>Cada imagen de esta página es una pantalla de epiak demo, cuyo homelab es generado.</small></div>
 </footer>
 
-<script src="../assets/site.js?v=0cf7eca756" defer></script>
+<script src="../assets/site.js?v=8fde51696d" defer></script>
 </body>
 </html>

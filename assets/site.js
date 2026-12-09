@@ -145,67 +145,167 @@
     if (live) live.textContent = state.textContent + ". " + note.textContent;
   }
 
-  // The screens: one theme for the carousel and the enlarged view; it follows the page's theme until
-  // the visitor picks one. Arrows and the arrow keys move by one screen.
+  // The screens: a ring of cards in 3D, the technique of React Bits' Circular Carousel without React.
+  // A spring turns the ring and snaps to the nearest card; drag with momentum, arrows, keys and the
+  // names below move it; the front card opens enlarged. One theme for the ring and the enlarged view,
+  // following the page's theme until the visitor picks one. Nothing turns by itself.
   (function () {
-    var gal = document.querySelector("[data-gal]");
-    if (!gal) return;
-    var imgs = gal.querySelectorAll("img[data-shot]");
-    var box = document.getElementById("lightbox");
-    var big = document.getElementById("lb-img");
-    var cap = document.getElementById("lb-cap");
-    var picked = null, at = 0;
+    var ring = document.querySelector("[data-ring]");
+    if (!ring) return;
+    var rot = ring.querySelector(".ring-rot"), camera = ring.querySelector(".ring-camera");
+    var cards = [].slice.call(ring.querySelectorAll(".ring-card"));
+    var tabs = [].slice.call(document.querySelectorAll("[data-ring-go]"));
+    var cap = document.querySelector(".ring-cap"), box = document.getElementById("lightbox");
+    var big = document.getElementById("lb-img"), lbcap = document.getElementById("lb-cap");
+    var n = cards.length, step = 360 / n, R = 1000, cw = 820, picked = null, lbAt = 0;
+    var st = { angle: 0, target: 0, vel: 0, press: null, active: -1, raf: 0, last: 0 };
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var SPRING = 118, DAMP = 2 * Math.sqrt(SPRING), RAD = Math.PI / 180;
+
     function pageTheme() {
       var t = root.getAttribute("data-theme");
       if (t === "light" || t === "dark") return t;
       return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     }
     function theme() { return picked || pageTheme(); }
+    function src(card, size) { return card.querySelector("img").getAttribute("data-shot") + theme() + "-" + size + ".webp"; }
     function paint() {
-      var t = theme();
-      for (var i = 0; i < imgs.length; i++) imgs[i].src = imgs[i].getAttribute("data-shot") + t + "-1440.webp";
-      var segs = document.querySelectorAll("[data-gal-theme]");
-      for (var j = 0; j < segs.length; j++) segs[j].setAttribute("aria-pressed", segs[j].getAttribute("data-gal-theme") === t ? "true" : "false");
-      if (box && box.open) show(at);
+      cards.forEach(function (c) { c.querySelector("img").src = src(c, 1440); });
+      document.querySelectorAll("[data-gal-theme]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-gal-theme") === theme() ? "true" : "false"); });
+      if (box && box.open) show(lbAt);
     }
+    function measure() {
+      var w = ring.getBoundingClientRect().width;
+      cw = Math.round(Math.min(w * (w < 700 ? 0.8 : 0.64), 860));
+      R = (cw + Math.max(24, cw * 0.04)) / (2 * Math.sin(Math.PI / n));
+      ring.style.setProperty("--cw", cw + "px");
+      camera.style.transform = "translateY(" + (-R * Math.sin(3 * RAD)).toFixed(1) + "px) translateZ(" + -R + "px) rotateX(-3deg)"; // the tilt would drop the front card
+      render();
+    }
+    function index() { return ((Math.round(-st.angle / step) % n) + n) % n; }
+    function render() {
+      rot.style.transform = "rotateY(" + st.angle + "deg)";
+      cards.forEach(function (c, i) {
+        c.style.transform = "rotateY(" + i * step + "deg) translateZ(" + R + "px)";
+        var world = ((i * step + st.angle) % 360 + 540) % 360 - 180;
+        var facing = Math.cos(world * RAD);
+        c.style.setProperty("--fade", (0.72 * Math.pow((1 - facing) / 2, 0.9)).toFixed(3));
+      });
+      var a = index();
+      if (a !== st.active) {
+        st.active = a;
+        cards.forEach(function (c, i) { if (i === a) c.setAttribute("data-front", ""); else c.removeAttribute("data-front"); });
+        tabs.forEach(function (b, i) { b.setAttribute("aria-pressed", i === a ? "true" : "false"); });
+        var c = cards[a];
+        cap.querySelector(".ring-count").textContent = String(a + 1).padStart(2, "0") + " / " + String(n).padStart(2, "0");
+        cap.querySelector("b").textContent = c.getAttribute("data-t");
+        cap.querySelector(".ring-desc").textContent = c.getAttribute("data-d");
+      }
+    }
+    function frame(now) {
+      st.raf = 0;
+      var dt = st.last ? Math.min((now - st.last) / 1000, 0.05) : 1 / 60;
+      st.last = now;
+      if (!st.press || !st.press.moved) {
+        for (var left = dt; left > 0; left -= 1 / 240) {
+          var h = Math.min(left, 1 / 240);
+          st.vel += (SPRING * (st.target - st.angle) - DAMP * st.vel) * h;
+          st.angle += st.vel * h;
+        }
+      }
+      render();
+      if (Math.abs(st.target - st.angle) > 0.01 || Math.abs(st.vel) > 0.05 || (st.press && st.press.moved)) st.raf = requestAnimationFrame(frame);
+      else { st.angle = st.target; st.vel = 0; st.last = 0; render(); }
+    }
+    function wake() { if (reduced) { st.angle = st.target; st.vel = 0; render(); return; } if (!st.raf) st.raf = requestAnimationFrame(frame); }
+    function go(i) {
+      var t = -i * step;
+      st.target = t + 360 * Math.round((st.angle - t) / 360);
+      wake();
+    }
+    function stepBy(d) { st.target = Math.round(st.target / step) * step - d * step; wake(); }
+
     function show(i) {
-      at = (i + imgs.length) % imgs.length;
-      var img = imgs[at], fig = img.closest("figure");
-      big.src = img.getAttribute("data-shot") + theme() + "-2880.webp";
-      big.alt = img.alt;
-      var fc = fig.querySelector("figcaption"), b = document.createElement("b");
-      b.textContent = fc.querySelector("b").textContent;
-      cap.replaceChildren(b, " " + fc.lastChild.textContent.trim());
+      lbAt = (i + n) % n;
+      var c = cards[lbAt], b = document.createElement("b");
+      big.src = src(c, 2880); big.alt = c.getAttribute("data-t");
+      b.textContent = c.getAttribute("data-t");
+      lbcap.replaceChildren(b, " " + c.getAttribute("data-d"));
     }
-    function step(d) {
-      var item = gal.querySelector(".gal-item");
-      if (item) gal.scrollBy({ left: d * (item.getBoundingClientRect().width + 20), behavior: "smooth" });
+    function open(i) { if (box && box.showModal) { show(i); box.showModal(); } }
+
+    ring.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0 || e.target.closest("button")) return;
+      st.press = { id: e.pointerId, x: e.clientX, y: e.clientY, angle: st.angle, moved: false, samples: [{ t: performance.now(), a: st.angle }] };
+    });
+    ring.addEventListener("pointermove", function (e) {
+      var p = st.press;
+      if (!p || p.id !== e.pointerId) return;
+      var dx = e.clientX - p.x, dy = e.clientY - p.y;
+      if (!p.moved) {
+        if (Math.abs(dx) < 6) return;
+        if (Math.abs(dy) > Math.abs(dx) * 1.2) { st.press = null; return; }
+        p.moved = true; ring.setAttribute("data-dragging", "");
+        try { ring.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      st.angle = p.angle + dx * 180 / (Math.PI * R);
+      var now = performance.now();
+      p.samples.push({ t: now, a: st.angle });
+      while (p.samples.length > 2 && now - p.samples[0].t > 110) p.samples.shift();
+      st.target = st.angle; st.vel = 0;
+      render();
+    });
+    function release(e) {
+      var p = st.press;
+      if (!p || p.id !== e.pointerId) return;
+      st.press = null;
+      ring.removeAttribute("data-dragging");
+      if (!p.moved) {
+        var c = e.target.closest(".ring-card");
+        if (c) { var i = +c.getAttribute("data-i"); if (i === st.active) open(i); else go(i); }
+        return;
+      }
+      var f = p.samples[0], l = p.samples[p.samples.length - 1], span = (l.t - f.t) / 1000;
+      var v = span > 0.008 ? Math.max(-600, Math.min(600, (l.a - f.a) / span)) : 0;
+      st.target = Math.round((st.angle + v * 0.22) / step) * step;
+      wake();
     }
-    paint();
+    ring.addEventListener("pointerup", release);
+    ring.addEventListener("pointercancel", release);
+    ring.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") stepBy(1);
+      else if (e.key === "ArrowLeft") stepBy(-1);
+      else if (e.key === "Home") go(0);
+      else if (e.key === "End") go(n - 1);
+      else if (e.key === "Enter" || e.key === " ") open(st.active);
+      else return;
+      e.preventDefault();
+    });
     document.addEventListener("click", function (ev) {
       var t = ev.target.closest ? ev.target.closest("button") : null;
       if (!t) return;
       if (t.hasAttribute("data-theme-set")) { setTimeout(paint, 0); return; }
       if (t.hasAttribute("data-gal-theme")) { picked = t.getAttribute("data-gal-theme"); paint(); return; }
-      if (t.hasAttribute("data-gal-step")) { step(+t.getAttribute("data-gal-step")); return; }
-      if (t.hasAttribute("data-gal-open") && box && box.showModal) { show(+t.getAttribute("data-gal-open")); box.showModal(); return; }
-      if (t.hasAttribute("data-lb-step")) { show(at + (+t.getAttribute("data-lb-step"))); return; }
+      if (t.hasAttribute("data-ring-step")) { stepBy(+t.getAttribute("data-ring-step")); return; }
+      if (t.hasAttribute("data-ring-go")) { go(+t.getAttribute("data-ring-go")); return; }
+      if (t.hasAttribute("data-ring-open")) { open(st.active); return; }
+      if (t.hasAttribute("data-lb-step")) { show(lbAt + (+t.getAttribute("data-lb-step"))); return; }
       if (t.classList.contains("lb-close") && box) box.close();
     });
-    gal.addEventListener("keydown", function (ev) {
-      if (ev.key === "ArrowRight") { step(1); ev.preventDefault(); }
-      if (ev.key === "ArrowLeft") { step(-1); ev.preventDefault(); }
-    });
     if (box) {
-      box.addEventListener("keydown", function (ev) {
-        if (ev.key === "ArrowRight") show(at + 1);
-        if (ev.key === "ArrowLeft") show(at - 1);
+      box.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") show(lbAt + 1);
+        if (e.key === "ArrowLeft") show(lbAt - 1);
       });
-      box.addEventListener("click", function (ev) { if (ev.target === box) box.close(); });
+      box.addEventListener("click", function (e) { if (e.target === box) box.close(); });
+      box.addEventListener("close", function () { go(lbAt); });
     }
     if (window.matchMedia) {
       var mq = window.matchMedia("(prefers-color-scheme: dark)");
       if (mq.addEventListener) mq.addEventListener("change", function () { if (!picked) paint(); });
     }
+    if ("ResizeObserver" in window) new ResizeObserver(measure).observe(ring);
+    paint();
+    measure();
   })();
 })();

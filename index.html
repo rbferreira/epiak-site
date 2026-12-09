@@ -25,7 +25,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=0cf7eca756">
+<link rel="stylesheet" href="assets/site.css?v=8fde51696d">
 <!-- The English root follows the browser's language unless the visitor picked one (epiak-site.lang); English when it is none of the three. -->
 <script>try{if("en"==="en"){var c=localStorage.getItem("epiak-site.lang");if(!c){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];for(var i=0;i<ls.length&&!c;i++){var l=(ls[i]||"").toLowerCase().slice(0,2);if(l==="en"||l==="pt"||l==="es")c=l}}if(c==="pt"||c==="es")location.replace(c+"/"+location.hash)}}catch(e){}</script>
 <script>try{var t=localStorage.getItem("epiak-site.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
@@ -163,42 +163,29 @@
     <p class="lead">The demo’s screens, on made-up data, in the light and the dark theme. Click a screen to enlarge it.</p>
     <div class="gal-tools">
       <div class="seg" role="group" aria-label="Theme of the screens"><button type="button" data-gal-theme="light" aria-pressed="true">Light</button><button type="button" data-gal-theme="dark" aria-pressed="false">Dark</button></div>
-      <div class="gal-steps"><button type="button" data-gal-step="-1" aria-label="Previous screen">←</button><button type="button" data-gal-step="1" aria-label="Next screen">→</button></div>
     </div>
-    <div class="gal" data-gal tabindex="0" role="region" aria-label="See it before you install it.">
-        <figure class="gal-item">
-          <button class="gal-open" type="button" data-gal-open="0" aria-label="Enlarge: Overview"><img data-shot="assets/shots/overview-en-" src="assets/shots/overview-en-light-1440.webp" width="1440" height="900" alt="Overview" loading="lazy"></button>
-          <figcaption><b>Overview</b> What is down now, the network’s health score and the timeline, on one screen.</figcaption>
-        </figure>
-        <figure class="gal-item">
-          <button class="gal-open" type="button" data-gal-open="1" aria-label="Enlarge: An incident"><img data-shot="assets/shots/incident-en-" src="assets/shots/incident-en-light-1440.webp" width="1440" height="900" alt="An incident" loading="lazy"></button>
-          <figcaption><b>An incident</b> The probable cause with its facts cited, what else was affected and what fixed it last time.</figcaption>
-        </figure>
-        <figure class="gal-item">
-          <button class="gal-open" type="button" data-gal-open="2" aria-label="Enlarge: Hosts"><img data-shot="assets/shots/hosts-en-" src="assets/shots/hosts-en-light-1440.webp" width="1440" height="900" alt="Hosts" loading="lazy"></button>
-          <figcaption><b>Hosts</b> Every machine with its CPU, memory and disk, what needs attention first.</figcaption>
-        </figure>
-        <figure class="gal-item">
-          <button class="gal-open" type="button" data-gal-open="3" aria-label="Enlarge: A host’s page"><img data-shot="assets/shots/host-en-" src="assets/shots/host-en-light-1440.webp" width="1440" height="900" alt="A host’s page" loading="lazy"></button>
-          <figcaption><b>A host’s page</b> Package, health, temperature, disk forecast, health checks and charts of one machine.</figcaption>
-        </figure>
-        <figure class="gal-item">
-          <button class="gal-open" type="button" data-gal-open="4" aria-label="Enlarge: Network map"><img data-shot="assets/shots/map-en-" src="assets/shots/map-en-light-1440.webp" width="1440" height="900" alt="Network map" loading="lazy"></button>
-          <figcaption><b>Network map</b> The network as a tree: each host under what hosts it or what it depends on.</figcaption>
-        </figure>
-        <figure class="gal-item">
-          <button class="gal-open" type="button" data-gal-open="5" aria-label="Enlarge: Containers"><img data-shot="assets/shots/containers-en-" src="assets/shots/containers-en-light-1440.webp" width="1440" height="900" alt="Containers" loading="lazy"></button>
-          <figcaption><b>Containers</b> Every container of every host, the ones that need attention first.</figcaption>
-        </figure>
-        <figure class="gal-item">
-          <button class="gal-open" type="button" data-gal-open="6" aria-label="Enlarge: Insights"><img data-shot="assets/shots/insights-en-" src="assets/shots/insights-en-light-1440.webp" width="1440" height="900" alt="Insights" loading="lazy"></button>
-          <figcaption><b>Insights</b> How incidents behaved over the period, compared with the one before.</figcaption>
-        </figure>
-        <figure class="gal-item">
-          <button class="gal-open" type="button" data-gal-open="7" aria-label="Enlarge: Availability"><img data-shot="assets/shots/availability-en-" src="assets/shots/availability-en-light-1440.webp" width="1440" height="900" alt="Availability" loading="lazy"></button>
-          <figcaption><b>Availability</b> How long each host and check was up, with a PDF or CSV report.</figcaption>
-        </figure>
+  </div>
+  <div class="ring" data-ring tabindex="0" role="region" aria-roledescription="carousel" aria-label="See it before you install it.">
+    <div class="ring-stage">
+      <div class="ring-camera">
+        <div class="ring-rot">
+          <figure class="ring-card" data-i="0" data-t="Overview" data-d="What is down now, the network’s health score and the timeline, on one screen."><img data-shot="assets/shots/overview-en-" src="assets/shots/overview-en-light-1440.webp" width="1440" height="900" alt="Overview" draggable="false"></figure>
+          <figure class="ring-card" data-i="1" data-t="An incident" data-d="The probable cause with its facts cited, what else was affected and what fixed it last time."><img data-shot="assets/shots/incident-en-" src="assets/shots/incident-en-light-1440.webp" width="1440" height="900" alt="An incident" draggable="false"></figure>
+          <figure class="ring-card" data-i="2" data-t="Hosts" data-d="Every machine with its CPU, memory and disk, what needs attention first."><img data-shot="assets/shots/hosts-en-" src="assets/shots/hosts-en-light-1440.webp" width="1440" height="900" alt="Hosts" draggable="false"></figure>
+          <figure class="ring-card" data-i="3" data-t="A host’s page" data-d="Package, health, temperature, disk forecast, health checks and charts of one machine."><img data-shot="assets/shots/host-en-" src="assets/shots/host-en-light-1440.webp" width="1440" height="900" alt="A host’s page" draggable="false"></figure>
+          <figure class="ring-card" data-i="4" data-t="Network map" data-d="The network as a tree: each host under what hosts it or what it depends on."><img data-shot="assets/shots/map-en-" src="assets/shots/map-en-light-1440.webp" width="1440" height="900" alt="Network map" draggable="false"></figure>
+          <figure class="ring-card" data-i="5" data-t="Containers" data-d="Every container of every host, the ones that need attention first."><img data-shot="assets/shots/containers-en-" src="assets/shots/containers-en-light-1440.webp" width="1440" height="900" alt="Containers" draggable="false"></figure>
+          <figure class="ring-card" data-i="6" data-t="Insights" data-d="How incidents behaved over the period, compared with the one before."><img data-shot="assets/shots/insights-en-" src="assets/shots/insights-en-light-1440.webp" width="1440" height="900" alt="Insights" draggable="false"></figure>
+          <figure class="ring-card" data-i="7" data-t="Availability" data-d="How long each host and check was up, with a PDF or CSV report."><img data-shot="assets/shots/availability-en-" src="assets/shots/availability-en-light-1440.webp" width="1440" height="900" alt="Availability" draggable="false"></figure>
+        </div>
+      </div>
     </div>
+    <button class="ring-arrow ring-prev" type="button" data-ring-step="-1" aria-label="Previous screen">←</button>
+    <button class="ring-arrow ring-next" type="button" data-ring-step="1" aria-label="Next screen">→</button>
+  </div>
+  <div class="wrap">
+    <div class="ring-capline"><p class="ring-cap" aria-live="polite"><span class="ring-count">01 / 08</span> <b></b> <span class="ring-desc"></span></p><button class="ring-open" type="button" data-ring-open>Enlarge <span aria-hidden="true">↗</span></button></div>
+    <div class="ring-tabs" role="group" aria-label="See it before you install it."><button type="button" data-ring-go="0" aria-pressed="true">Overview</button><button type="button" data-ring-go="1" aria-pressed="false">An incident</button><button type="button" data-ring-go="2" aria-pressed="false">Hosts</button><button type="button" data-ring-go="3" aria-pressed="false">A host’s page</button><button type="button" data-ring-go="4" aria-pressed="false">Network map</button><button type="button" data-ring-go="5" aria-pressed="false">Containers</button><button type="button" data-ring-go="6" aria-pressed="false">Insights</button><button type="button" data-ring-go="7" aria-pressed="false">Availability</button></div>
   </div>
   <dialog class="lightbox" id="lightbox" aria-labelledby="lb-cap">
     <div class="lb-bar"><p id="lb-cap"></p><div class="seg" role="group" aria-label="Theme of the screens"><button type="button" data-gal-theme="light" aria-pressed="true">Light</button><button type="button" data-gal-theme="dark" aria-pressed="false">Dark</button></div><button class="lb-close" type="button" aria-label="Close">✕</button></div>
@@ -371,6 +358,6 @@ curl -fsSL https://epiak-project.rafalab.dev/demo.sh | sh</code></pre>
   <div class="wrap" style="margin-top:14px"><small>Every picture on this page is a screen of epiak demo, whose homelab is generated.</small></div>
 </footer>
 
-<script src="assets/site.js?v=0cf7eca756" defer></script>
+<script src="assets/site.js?v=8fde51696d" defer></script>
 </body>
 </html>
