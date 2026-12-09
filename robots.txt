@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://epiak-project.rafalab.dev/sitemap.xml

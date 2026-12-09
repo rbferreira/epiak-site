@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Epiak · monitoramento open source num único binário leve</title>
+<meta name="description" content="O Epiak vigia servidores, redes e serviços, abre um incidente por queda e diz o que provavelmente quebrou. Um binário que cabe num Raspberry Pi, com plugins e IA embutidos. Open source, Apache-2.0.">
+<link rel="canonical" href="https://epiak-project.rafalab.dev/pt/">
+<link rel="alternate" hreflang="en" href="https://epiak-project.rafalab.dev/">
+<link rel="alternate" hreflang="pt-BR" href="https://epiak-project.rafalab.dev/pt/">
+<link rel="alternate" hreflang="es" href="https://epiak-project.rafalab.dev/es/">
+<link rel="alternate" hreflang="x-default" href="https://epiak-project.rafalab.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Epiak">
+<meta property="og:title" content="Epiak: a profundidade dos grandes monitores, num binário leve">
+<meta property="og:description" content="O Epiak vigia servidores, redes e serviços, abre um incidente por queda e diz o que provavelmente quebrou. Um binário que cabe num Raspberry Pi, com plugins e IA embutidos. Open source, Apache-2.0.">
+<meta property="og:url" content="https://epiak-project.rafalab.dev/pt/">
+<meta property="og:image" content="https://epiak-project.rafalab.dev/assets/share-pt.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2a2c2f" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#08090a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=10fcd7dcb9">
+<script>try{var t=localStorage.getItem("epiak-site.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#content">Pular para o conteúdo</a>
+
+<header class="bar">
+  <div class="bar-main">
+    <a class="brand" href="../" aria-label="Epiak">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#33363a" stroke="#6b6f74" stroke-width="1"/><circle cx="16" cy="16" r="6.5" fill="#e2e2e0"/><circle cx="16" cy="16" r="2.5" fill="#000"/></svg>
+      <span class="word">EPIAK</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Seções">
+      <a href="#light">Leve</a>
+      <a href="#features">Recursos</a>
+      <a href="#ai">IA</a>
+      <a href="#plugins">Plugins</a>
+      <a href="#try">Experimentar</a>
+    </nav>
+    <div class="bar-tools">
+      <div class="langs" aria-label="Idioma">
+        <a href="../" hreflang="en" lang="en" >EN</a>
+        <a href="../pt/" hreflang="pt-BR" lang="pt-BR" aria-current="page">PT</a>
+        <a href="../es/" hreflang="es" lang="es" >ES</a>
+      </div>
+      <button class="theme-btn" type="button" aria-label="Tema: segue o sistema" title="Tema: segue o sistema" data-label-system="Tema: segue o sistema" data-label-light="Tema: claro" data-label-dark="Tema: escuro">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+      </button>
+      <a class="gh" href="https://github.com/rbferreira/epiak">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
+    </div>
+  </div>
+  <div class="stripe" aria-hidden="true"></div>
+  <div class="stripe" aria-hidden="true"></div>
+</header>
+<nav class="sheet" id="sheet" aria-label="Seções" hidden>
+  <a href="#light">Leve</a>
+  <a href="#features">Recursos</a>
+  <a href="#ai">IA</a>
+  <a href="#plugins">Plugins</a>
+  <a href="#try">Experimentar</a>
+</nav>
+
+<main id="content">
+
+<section class="hero" aria-labelledby="h-hero">
+  <div class="wrap">
+    <div class="hero-grid" data-enter>
+      <p class="eyebrow">Monitoramento open source para servidores, redes e serviços</p>
+      <h1 id="h-hero">A profundidade dos grandes monitores, num binário leve.</h1>
+      <div class="hero-side">
+        <p class="lead">O Epiak vigia hosts, serviços e a rede com o alcance do Zabbix, do Prometheus e do Checkmk, e o peso do Uptime Kuma. Uma queda abre um incidente só, com a causa provável e o que resolveu da última vez. Plugins e IA já vêm dentro.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#try">Experimentar o demo <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="https://github.com/rbferreira/epiak">Ver no GitHub</a>
+        </div>
+        <div class="facts">
+          <span class="mark"><span class="dot" aria-hidden="true"></span>Apache-2.0</span>
+          <span class="mark">1 binário · amd64 e arm64</span>
+          <span class="mark">512 MB para 50 hosts</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-shot">
+      <div class="shot">
+        <img class="is-light" src="../assets/shots/overview-pt-light.webp" width="1600" height="1000" alt="A visão geral do Epiak no demo: contadores por gravidade, a nota de saúde da rede, os alertas abertos e as últimas 24 horas" fetchpriority="high">
+        <img class="is-dark" src="../assets/shots/overview-pt-dark.webp" width="1600" height="1000" alt="A visão geral do Epiak no demo: contadores por gravidade, a nota de saúde da rede, os alertas abertos e as últimas 24 horas" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="light" aria-labelledby="h-light">
+  <div class="wrap">
+    <div class="split light-top">
+      <div>
+        <p class="eyebrow">Leve</p>
+        <h2 id="h-light">Leve a ponto de rodar num Raspberry Pi.</h2>
+        <p class="lead">O servidor é um único binário Linux estático, com a interface web, o banco de séries temporais e o SQLite dentro. Fala HTTPS desde a primeira vez que sobe, os agentes se conectam por TLS mútuo e nada mais precisa rodar ao lado: nem Postgres, nem Elasticsearch, nem fila de mensagens.</p>
+      </div>
+      <div class="code">
+        <div class="code-head"><span>Os arquivos da release</span><span>amd64 · arm64</span></div>
+<pre><code><span class="c">$</span> ls -lh epiak-*
+-rwxr-xr-x  44M  epiak-linux-amd64
+-rwxr-xr-x  40M  epiak-linux-arm64
+-rwxr-xr-x  17M  epiak-agent-linux-amd64
+-rwxr-xr-x  16M  epiak-agent-linux-arm64
+<span class="c">$</span> sudo ./epiak-linux-amd64 --data-dir /var/lib/epiak
+<span class="c"># é só isso: abra https://&lt;esta máquina&gt;:8443</span></code></pre>
+      </div>
+    </div>
+    <div class="panel counters">
+      <div class="counter"><span class="big">1</span><p>binário, com a interface e os dois bancos de dados dentro</p></div>
+      <div class="counter"><span class="big">512<small>MB</small></span><p>de memória e 1 vCPU: o perfil de referência para 50 hosts</p></div>
+      <div class="counter"><span class="big">16.5<small>GB</small></span><p>para cinco anos de histórico de 500 hosts, no benchmark do projeto</p></div>
+      <div class="counter"><span class="big">arm64</span><p>e amd64, para o servidor e para o agente Linux</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="features" aria-labelledby="h-features">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">O que os grandes fazem</p>
+      <h2 id="h-features">Tudo o que se espera de um monitor de verdade.</h2>
+      <p class="lead">Verificações, métricas, dependências, notificações, manutenção, SLA. Toda configuração tem uma tela, e a configuração inteira também sai em YAML.</p>
+    </div>
+    <div class="grid3">
+      <article class="panel card"><h3>Verificações de onde importa</h3><p>Ping, TCP, DNS, HTTP(S) com expectativa sobre um valor JSON, certificados e velocidade da internet. Testadas antes de salvar, e rodadas também dos seus próprios agentes.</p><div class="tags"><span class="tag">ping</span><span class="tag">TCP</span><span class="tag">DNS</span><span class="tag">HTTP(S)</span><span class="tag">TLS</span></div></article>
+      <article class="panel card"><h3>Métricas com PromQL</h3><p>Uma API de consulta compatível com o Prometheus, então o Grafana conecta sem plugin. Remote-write de entrada, regras de alerta em PromQL e backtest antes de confiar num limite.</p><div class="tags"><span class="tag">PromQL</span><span class="tag">Grafana</span><span class="tag">remote-write</span></div></article>
+      <article class="panel card"><h3>Lê o que você já usa</h3><p>Leitores nativos para Proxmox VE e Coolify, Windows pelo windows_exporter, qualquer exporter do Prometheus, e plugins para o resto.</p><div class="tags"><span class="tag">Proxmox VE</span><span class="tag">Coolify</span><span class="tag">Windows</span><span class="tag">exporters</span></div></article>
+      <article class="panel card"><h3>Descoberta e mapa da rede</h3><p>Cadastre uma faixa e o Epiak varre sem root, identifica os aparelhos, sugere uma verificação para cada um e desenha a rede por sub-rede.</p><div class="tags"><span class="tag">ICMP</span><span class="tag">mDNS</span><span class="tag">NetBIOS</span></div></article>
+      <article class="panel card"><h3>Notificações que sabem a hora de parar</h3><p>Uma conversa por incidente. Escalonamento, roteamento, escala de plantão, horário de silêncio e lembretes até alguém dizer “tô nessa”.</p><div class="tags"><span class="tag">Telegram</span><span class="tag">email</span><span class="tag">ntfy</span><span class="tag">Discord</span><span class="tag">Slack</span><span class="tag">webhook</span></div></article>
+      <article class="panel card"><h3>Contêineres, portas e saúde do host</h3><p>Contêineres Docker, atualizações e reinícios pendentes, portas em escuta e o firewall: uma porta nova que outras máquinas alcançam abre um incidente.</p><div class="tags"><span class="tag">Docker</span><span class="tag">Podman</span><span class="tag">firewall</span></div></article>
+      <article class="panel card"><h3>SLA que continua exato</h3><p>A disponibilidade é guardada como contagem, então um relatório sobre dados de cinco anos atrás é tão exato quanto o de ontem. Mínimos e máximos sobrevivem ao envelhecer.</p><div class="tags"><span class="tag">SLA</span><span class="tag">5 anos</span></div></article>
+      <article class="panel card"><h3>Página de status, celular e parede</h3><p>Uma página de status pública, o fluxo do incidente pensado para o celular, que se instala como app, e um modo painel para a TV.</p><div class="tags"><span class="tag">/status</span><span class="tag">PWA</span><span class="tag">painel na TV</span></div></article>
+      <article class="panel card"><h3>Seguro de rodar</h3><p>Usuários e papéis, login em duas etapas, tokens de API, registro de auditoria, backups cifrados para S3 ou SFTP, e um jeito de mudar de máquina.</p><div class="tags"><span class="tag">2FA</span><span class="tag">S3</span><span class="tag">SFTP</span><span class="tag">YAML</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="more" aria-labelledby="h-more">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">E mais um pouco</p>
+      <h2 id="h-more">Feito para a queda durar pouco.</h2>
+      <p class="lead">Os grandes param no alerta. O Epiak continua: junta o que caiu, diz o que provavelmente causou e lembra o que resolveu.</p>
+      <ul class="points" style="margin-top:32px">
+        <li><div><h3>Uma queda, um incidente</h3><p>Convidados dependem do seu nó e serviços do seu host, e o Epiak descobre isso sozinho. Um nó que cai vira um incidente com tudo o que levou junto.</p></div></li>
+        <li><div><h3>Uma causa provável, sem IA</h3><p>Regras leem a linha do tempo: a mudança feita minutos antes, a métrica fora da faixa de sempre, o host que reiniciou. Cada linha aponta o seu fato.</p></div></li>
+        <li><div><h3>“Da última vez, isto resolveu”</h3><p>Quando um incidente fecha, o Epiak escreve um rascunho do que houve. Confirmado por uma pessoa, ele aparece na próxima vez que aquele objeto falhar.</p></div></li>
+        <li><div><h3>Aviso só quando está perto</h3><p>“Disco cheio em uns 6 dias”, calculado pela tendência e mostrado só quando está perto, nunca como um chamado às 3 da manhã.</p></div></li>
+      </ul>
+    </div>
+    <div class="shot">
+      <img class="is-light" src="../assets/shots/incident-pt-light.webp" width="1600" height="1000" alt="Um incidente aberto no demo com a causa provável pelas regras e por um modelo, e a correção sendo acompanhada" loading="lazy">
+      <img class="is-dark" src="../assets/shots/incident-pt-dark.webp" width="1600" height="1000" alt="Um incidente aberto no demo com a causa provável pelas regras e por um modelo, e a correção sendo acompanhada" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="ai" aria-labelledby="h-ai">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">IA embutida</p>
+      <h2 id="h-ai">IA que cita as fontes e pergunta antes de agir.</h2>
+      <p class="lead">Use qualquer modelo, inclusive um local pelo Ollama, ou nenhum. Todo recurso de IA lê o mesmo documento que o Epiak mantém sobre um incidente, nunca um segredo, e conta num limite mensal de tokens que você define.</p>
+      <ul class="points" style="margin-top:32px">
+        <li><div><h3>Uma segunda causa provável</h3><p>Cada afirmação diz em que fatos se apoia. Uma afirmação sem fato por trás é descartada, e a tela diz quantas foram.</p></div></li>
+        <li><div><h3>Epibot, um agente para conversar</h3><p>Pergunte com as suas palavras. Ele responde a partir do que o Epiak sabe, com um link para cada fato, e olha dentro dos hosts a que você deu acesso, com comandos que só leem.</p></div></li>
+        <li><div><h3>Nada muda sem o seu sim</h3><p>Um conserto num host, uma janela de manutenção, um host marcado Sob demanda: cada um espera num cartão pelo Aprovar. Assistentes também leem o Epiak pelo servidor MCP.</p></div></li>
+      </ul>
+    </div>
+    <div class="panel chat" role="group" aria-label="Uma réplica de conversa com o Epibot; os botões funcionam só nesta página">
+      <div class="chat-head"><strong>Epibot</strong><span class="mark"><span class="dot" aria-hidden="true"></span>seu modelo</span></div>
+      <p class="me"><span class="visually-hidden"></span>Coloca o gpu1 em manutenção por 2 horas, vou atualizar os drivers.</p>
+      <div class="bot">
+        <span class="who"><i aria-hidden="true"></i>Epibot</span>
+        <span class="folded">Consultou 2 coisas em 5 s</span>
+        <div class="change" data-state="waiting">
+          <div class="change-head">
+            <h4>Mudança no Epiak</h4>
+            <span class="state" data-waiting="Aguardando" data-done="Feita" data-declined="Rejeitada">Aguardando</span>
+          </div>
+          <p>Colocar o host gpu1 em manutenção por 2 h, a partir de agora, com a nota “atualização de drivers”: nesse tempo, as falhas não abrem incidente nem mandam mensagem.</p>
+          <p class="note" data-waiting="Nada muda até você aprovar." data-done="Feita em seu nome, como pela tela dela; está no registro de auditoria." data-declined="Você rejeitou. Nada mudou.">Nada muda até você aprovar.</p>
+          <div class="btns">
+            <button class="btn btn-primary" type="button" data-decide="done">Aprovar</button>
+            <button class="btn btn-ghost" type="button" data-decide="declined">Rejeitar</button>
+          </div>
+        </div>
+        <p class="reply" hidden>Pronto: o gpu1 está em manutenção pelas próximas duas horas, então as falhas não vão alertar enquanto você atualiza.</p>
+        <button class="again" type="button" hidden>Mostrar o cartão de novo</button>
+        <p id="chat-live" class="visually-hidden" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="plugins" aria-labelledby="h-plugins">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Plugins</p>
+      <h2 id="h-plugins">Plugins em WebAssembly, numa caixa de areia.</h2>
+      <p class="lead">O leitor do UniFi é um plugin, e o próprio Epibot também. Escreva o seu em Go com o kit de plugins, teste com o harness dele e envie o .wasm na tela de Plugins.</p>
+      <ul class="points" style="margin-top:32px">
+        <li><div><h3>Só alcança o que você aprova</h3><p>Sem arquivos, sem ambiente e sem rede própria, com teto de memória e de tempo, e só os hosts que um administrador aprovou. Um plugin lê; nunca muda o que vê.</p></div></li>
+        <li><div><h3>Segredo continua segredo</h3><p>Uma configuração marcada como segredo é guardada lacrada e nunca mais aparece; uma configuração exportada leva só um marcador no lugar dela.</p></div></li>
+        <li><div><h3>Releases assinadas</h3><p>Toda release, plugins incluídos, é assinada pelo próprio build do projeto, então um minuto com o cosign diz se um arquivo é legítimo.</p></div></li>
+      </ul>
+    </div>
+    <div class="code">
+      <div class="code-head"><span>main.go · pluginkit</span><span>GOOS=wasip1 GOARCH=wasm</span></div>
+<pre><code><span class="k">func</span> describe() pluginkit.Description {
+	<span class="k">return</span> pluginkit.Description{
+		Name:    <span class="s">"my-plugin"</span>,
+		Version: <span class="s">"0.1.0"</span>,
+		Title:   <span class="s">"My plugin"</span>,
+		Settings: []pluginkit.Setting{
+			{Key: <span class="s">"url"</span>, Type: pluginkit.TypeURL, Required: <span class="k">true</span>},
+			{Key: <span class="s">"token"</span>, Type: pluginkit.TypeSecret},
+		},
+		<span class="c">// os hosts que ele pode chamar: estes e nenhum outro</span>
+		Hosts: []<span class="k">string</span>{<span class="s">"url"</span>},
+	}
+}
+
+<span class="k">func</span> discover(s pluginkit.Settings) ([]pluginkit.Object, <span class="k">error</span>) {
+	<span class="c">// leia a fonte e diga o que existe lá</span>
+	<span class="k">return</span> []pluginkit.Object{{ID: <span class="s">"ap-1"</span>, Kind: pluginkit.KindNode,
+		Name: <span class="s">"office AP"</span>, State: pluginkit.StateUp}}, <span class="k">nil</span>
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="looks" aria-labelledby="h-looks">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Calmo até algo quebrar</p>
+      <h2 id="h-looks">Cor só onde há problema.</h2>
+      <p class="lead">Uma tela em que tudo funciona é quieta e quase cinza; um alerta crítico aberto é a única coisa vermelha nela. Claro ou escuro, em três visuais, na mesa, no celular ou na parede. A interface fala português do Brasil e inglês.</p>
+    </div>
+    <div class="looks">
+      <figure style="margin:0"><div class="shot"><img src="../assets/shots/look-instrument-light.webp" width="1200" height="750" alt="O visual Instrumento, claro: cantos retos e painéis sólidos" loading="lazy"></div><p class="look-name">Instrument</p></figure>
+      <figure style="margin:0"><div class="shot"><img src="../assets/shots/look-glass-a-dark.webp" width="1200" height="750" alt="O visual Vidro A, escuro: painéis de vidro sobre manchas suaves de cor" loading="lazy"></div><p class="look-name">Glass A</p></figure>
+      <figure style="margin:0"><div class="shot"><img src="../assets/shots/look-glass-b-dark.webp" width="1200" height="750" alt="O visual Vidro B, escuro: cantos arredondados e barras flutuantes" loading="lazy"></div><p class="look-name">Glass B</p></figure>
+      <figure style="margin:0"><div class="shot phone">
+        <img class="is-light" src="../assets/shots/phone-pt-light.webp" width="780" height="1688" alt="Um incidente no celular" loading="lazy">
+        <img class="is-dark" src="../assets/shots/phone-pt-dark.webp" width="780" height="1688" alt="Um incidente no celular" loading="lazy">
+      </div><p class="look-name">No celular</p></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="try" aria-labelledby="h-try">
+  <div class="wrap try-grid">
+    <div>
+      <p class="eyebrow">Experimente</p>
+      <h2 id="h-try">Rodando em dois minutos.</h2>
+      <p class="lead">O epiak demo sobe o servidor de verdade num homelab inventado, com meses de histórico. Nada é instalado e nada sai da sua máquina. Gostou? Rode para valer num contêiner ou como serviço.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/rbferreira/epiak/releases/latest">Baixar a última versão <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="https://github.com/rbferreira/epiak/blob/main/docs/guide/pt-BR/install.md">Ler o guia de instalação</a>
+      </div>
+      <p class="muted" style="margin-top:22px;font-size:14.5px">Bare metal, VM, LXC, Docker e Coolify estão no guia, e um assistente de IA pode fazer a instalação por você a partir do INSTALL-WITH-AI.md.</p>
+    </div>
+    <div class="stack">
+      <div class="code">
+        <div class="code-head"><span>O demo</span><button class="copy-btn" type="button" data-copy="cmd-demo" data-done="Copiado">Copiar</button></div>
+<pre id="cmd-demo"><code><span class="c"># o servidor da última release (amd64 ou arm64)</span>
+chmod +x epiak-linux-amd64
+./epiak-linux-amd64 demo</code></pre>
+      </div>
+      <div class="code">
+        <div class="code-head"><span>Um contêiner</span><button class="copy-btn" type="button" data-copy="cmd-docker" data-done="Copiado">Copiar</button></div>
+<pre id="cmd-docker"><code>docker run -d --name epiak --restart unless-stopped -p 8443:8443 \
+  -e EPIAK_ADMIN_PASSWORD='escolha-uma-senha-longa' \
+  -e EPIAK_BACKUP_PASSWORD='outra-senha-longa' \
+  -v epiak-data:/var/lib/epiak \
+  --sysctl net.ipv4.ping_group_range="0 65534" \
+  --cap-drop ALL --cap-add NET_RAW \
+  ghcr.io/rbferreira/epiak:latest</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div>
+      <a class="brand" href="../">EPIAK</a>
+      <br><small>Epiak vem do tupi antigo e quer dizer “ver, olhar”.</small>
+    </div>
+    <nav class="foot-links" aria-label="Links">
+      <a href="https://github.com/rbferreira/epiak">GitHub</a>
+      <a href="https://github.com/rbferreira/epiak/releases">Versões</a>
+      <a href="https://github.com/rbferreira/epiak/tree/main/docs/guide/pt-BR">Guia</a>
+      <a href="https://github.com/rbferreira/epiak/blob/main/LICENSE">Apache-2.0</a>
+    </nav>
+  </div>
+  <div class="wrap" style="margin-top:14px"><small>Toda imagem desta página é uma tela do epiak demo, cujo homelab é gerado.</small></div>
+</footer>
+
+<script src="../assets/site.js?v=10fcd7dcb9" defer></script>
+</body>
+</html>

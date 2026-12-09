@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{meta.title}}</title>
+<meta name="description" content="{{meta.description}}">
+<link rel="canonical" href="{{url}}">
+<link rel="alternate" hreflang="en" href="{{site}}/">
+<link rel="alternate" hreflang="pt-BR" href="{{site}}/pt/">
+<link rel="alternate" hreflang="es" href="{{site}}/es/">
+<link rel="alternate" hreflang="x-default" href="{{site}}/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Epiak">
+<meta property="og:title" content="{{meta.og_title}}">
+<meta property="og:description" content="{{meta.description}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="{{site}}/assets/share-{{code}}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="{{og_locale}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2a2c2f" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#08090a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="{{base}}assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{{base}}assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{base}}assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{base}}assets/site.css?v={{rev}}">
+<script>try{var t=localStorage.getItem("epiak-site.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#content">{{nav.skip}}</a>
+
+<header class="bar">
+  <div class="bar-main">
+    <a class="brand" href="{{home}}" aria-label="Epiak">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#33363a" stroke="#6b6f74" stroke-width="1"/><circle cx="16" cy="16" r="6.5" fill="#e2e2e0"/><circle cx="16" cy="16" r="2.5" fill="#000"/></svg>
+      <span class="word">EPIAK</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="{{nav.label}}">
+      <a href="#light">{{nav.light}}</a>
+      <a href="#features">{{nav.features}}</a>
+      <a href="#ai">{{nav.ai}}</a>
+      <a href="#plugins">{{nav.plugins}}</a>
+      <a href="#try">{{nav.try}}</a>
+    </nav>
+    <div class="bar-tools">
+      <div class="langs" aria-label="{{nav.language}}">
+        <a href="{{base}}" hreflang="en" lang="en" {{cur.en}}>EN</a>
+        <a href="{{base}}pt/" hreflang="pt-BR" lang="pt-BR" {{cur.pt}}>PT</a>
+        <a href="{{base}}es/" hreflang="es" lang="es" {{cur.es}}>ES</a>
+      </div>
+      <button class="theme-btn" type="button" aria-label="{{theme.system}}" title="{{theme.system}}" data-label-system="{{theme.system}}" data-label-light="{{theme.light}}" data-label-dark="{{theme.dark}}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+      </button>
+      <a class="gh" href="https://github.com/rbferreira/epiak">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet">{{nav.menu}}</button>
+    </div>
+  </div>
+  <div class="stripe" aria-hidden="true"></div>
+  <div class="stripe" aria-hidden="true"></div>
+</header>
+<nav class="sheet" id="sheet" aria-label="{{nav.label}}" hidden>
+  <a href="#light">{{nav.light}}</a>
+  <a href="#features">{{nav.features}}</a>
+  <a href="#ai">{{nav.ai}}</a>
+  <a href="#plugins">{{nav.plugins}}</a>
+  <a href="#try">{{nav.try}}</a>
+</nav>
+
+<main id="content">
+
+<section class="hero" aria-labelledby="h-hero">
+  <div class="wrap">
+    <div class="hero-grid" data-enter>
+      <p class="eyebrow">{{hero.eyebrow}}</p>
+      <h1 id="h-hero">{{hero.title}}</h1>
+      <div class="hero-side">
+        <p class="lead">{{hero.lead}}</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#try">{{hero.cta}} <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="https://github.com/rbferreira/epiak">{{hero.cta2}}</a>
+        </div>
+        <div class="facts">
+          <span class="mark"><span class="dot" aria-hidden="true"></span>{{hero.fact1}}</span>
+          <span class="mark">{{hero.fact2}}</span>
+          <span class="mark">{{hero.fact3}}</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-shot">
+      <div class="shot">
+        <img class="is-light" src="{{base}}assets/shots/overview-{{shot}}-light.webp" width="1600" height="1000" alt="{{alt.overview}}" fetchpriority="high">
+        <img class="is-dark" src="{{base}}assets/shots/overview-{{shot}}-dark.webp" width="1600" height="1000" alt="{{alt.overview}}" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="light" aria-labelledby="h-light">
+  <div class="wrap">
+    <div class="split light-top">
+      <div>
+        <p class="eyebrow">{{light.eyebrow}}</p>
+        <h2 id="h-light">{{light.title}}</h2>
+        <p class="lead">{{light.lead}}</p>
+      </div>
+      <div class="code">
+        <div class="code-head"><span>{{light.term}}</span><span>amd64 · arm64</span></div>
+<pre><code><span class="c">$</span> ls -lh epiak-*
+-rwxr-xr-x  44M  epiak-linux-amd64
+-rwxr-xr-x  40M  epiak-linux-arm64
+-rwxr-xr-x  17M  epiak-agent-linux-amd64
+-rwxr-xr-x  16M  epiak-agent-linux-arm64
+<span class="c">$</span> sudo ./epiak-linux-amd64 --data-dir /var/lib/epiak
+<span class="c"># {{light.term_comment}}</span></code></pre>
+      </div>
+    </div>
+    <div class="panel counters">
+      <div class="counter"><span class="big">1</span><p>{{light.c1}}</p></div>
+      <div class="counter"><span class="big">512<small>MB</small></span><p>{{light.c2}}</p></div>
+      <div class="counter"><span class="big">16.5<small>GB</small></span><p>{{light.c3}}</p></div>
+      <div class="counter"><span class="big">arm64</span><p>{{light.c4}}</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="features" aria-labelledby="h-features">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">{{feat.eyebrow}}</p>
+      <h2 id="h-features">{{feat.title}}</h2>
+      <p class="lead">{{feat.lead}}</p>
+    </div>
+    <div class="grid3">
+      <article class="panel card"><h3>{{feat.f1.t}}</h3><p>{{feat.f1.p}}</p><div class="tags"><span class="tag">ping</span><span class="tag">TCP</span><span class="tag">DNS</span><span class="tag">HTTP(S)</span><span class="tag">TLS</span></div></article>
+      <article class="panel card"><h3>{{feat.f2.t}}</h3><p>{{feat.f2.p}}</p><div class="tags"><span class="tag">PromQL</span><span class="tag">Grafana</span><span class="tag">remote-write</span></div></article>
+      <article class="panel card"><h3>{{feat.f3.t}}</h3><p>{{feat.f3.p}}</p><div class="tags"><span class="tag">Proxmox VE</span><span class="tag">Coolify</span><span class="tag">Windows</span><span class="tag">exporters</span></div></article>
+      <article class="panel card"><h3>{{feat.f4.t}}</h3><p>{{feat.f4.p}}</p><div class="tags"><span class="tag">ICMP</span><span class="tag">mDNS</span><span class="tag">NetBIOS</span></div></article>
+      <article class="panel card"><h3>{{feat.f5.t}}</h3><p>{{feat.f5.p}}</p><div class="tags"><span class="tag">Telegram</span><span class="tag">email</span><span class="tag">ntfy</span><span class="tag">Discord</span><span class="tag">Slack</span><span class="tag">webhook</span></div></article>
+      <article class="panel card"><h3>{{feat.f6.t}}</h3><p>{{feat.f6.p}}</p><div class="tags"><span class="tag">Docker</span><span class="tag">Podman</span><span class="tag">{{feat.f6.tag}}</span></div></article>
+      <article class="panel card"><h3>{{feat.f7.t}}</h3><p>{{feat.f7.p}}</p><div class="tags"><span class="tag">SLA</span><span class="tag">{{feat.f7.tag}}</span></div></article>
+      <article class="panel card"><h3>{{feat.f8.t}}</h3><p>{{feat.f8.p}}</p><div class="tags"><span class="tag">/status</span><span class="tag">PWA</span><span class="tag">{{feat.f8.tag}}</span></div></article>
+      <article class="panel card"><h3>{{feat.f9.t}}</h3><p>{{feat.f9.p}}</p><div class="tags"><span class="tag">2FA</span><span class="tag">S3</span><span class="tag">SFTP</span><span class="tag">YAML</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="more" aria-labelledby="h-more">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">{{more.eyebrow}}</p>
+      <h2 id="h-more">{{more.title}}</h2>
+      <p class="lead">{{more.lead}}</p>
+      <ul class="points" style="margin-top:32px">
+        <li><div><h3>{{more.p1.t}}</h3><p>{{more.p1.p}}</p></div></li>
+        <li><div><h3>{{more.p2.t}}</h3><p>{{more.p2.p}}</p></div></li>
+        <li><div><h3>{{more.p3.t}}</h3><p>{{more.p3.p}}</p></div></li>
+        <li><div><h3>{{more.p4.t}}</h3><p>{{more.p4.p}}</p></div></li>
+      </ul>
+    </div>
+    <div class="shot">
+      <img class="is-light" src="{{base}}assets/shots/incident-{{shot}}-light.webp" width="1600" height="1000" alt="{{alt.incident}}" loading="lazy">
+      <img class="is-dark" src="{{base}}assets/shots/incident-{{shot}}-dark.webp" width="1600" height="1000" alt="{{alt.incident}}" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="ai" aria-labelledby="h-ai">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">{{ai.eyebrow}}</p>
+      <h2 id="h-ai">{{ai.title}}</h2>
+      <p class="lead">{{ai.lead}}</p>
+      <ul class="points" style="margin-top:32px">
+        <li><div><h3>{{ai.p1.t}}</h3><p>{{ai.p1.p}}</p></div></li>
+        <li><div><h3>{{ai.p2.t}}</h3><p>{{ai.p2.p}}</p></div></li>
+        <li><div><h3>{{ai.p3.t}}</h3><p>{{ai.p3.p}}</p></div></li>
+      </ul>
+    </div>
+    <div class="panel chat" role="group" aria-label="{{chat.label}}">
+      <div class="chat-head"><strong>Epibot</strong><span class="mark"><span class="dot" aria-hidden="true"></span>{{chat.model}}</span></div>
+      <p class="me"><span class="visually-hidden"></span>{{chat.ask}}</p>
+      <div class="bot">
+        <span class="who"><i aria-hidden="true"></i>Epibot</span>
+        <span class="folded">{{chat.folded}}</span>
+        <div class="change" data-state="waiting">
+          <div class="change-head">
+            <h4>{{chat.card}}</h4>
+            <span class="state" data-waiting="{{chat.s_waiting}}" data-done="{{chat.s_done}}" data-declined="{{chat.s_declined}}">{{chat.s_waiting}}</span>
+          </div>
+          <p>{{chat.change}}</p>
+          <p class="note" data-waiting="{{chat.n_waiting}}" data-done="{{chat.n_done}}" data-declined="{{chat.n_declined}}">{{chat.n_waiting}}</p>
+          <div class="btns">
+            <button class="btn btn-primary" type="button" data-decide="done">{{chat.approve}}</button>
+            <button class="btn btn-ghost" type="button" data-decide="declined">{{chat.reject}}</button>
+          </div>
+        </div>
+        <p class="reply" hidden>{{chat.reply}}</p>
+        <button class="again" type="button" hidden>{{chat.again}}</button>
+        <p id="chat-live" class="visually-hidden" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="plugins" aria-labelledby="h-plugins">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">{{plug.eyebrow}}</p>
+      <h2 id="h-plugins">{{plug.title}}</h2>
+      <p class="lead">{{plug.lead}}</p>
+      <ul class="points" style="margin-top:32px">
+        <li><div><h3>{{plug.p1.t}}</h3><p>{{plug.p1.p}}</p></div></li>
+        <li><div><h3>{{plug.p2.t}}</h3><p>{{plug.p2.p}}</p></div></li>
+        <li><div><h3>{{plug.p3.t}}</h3><p>{{plug.p3.p}}</p></div></li>
+      </ul>
+    </div>
+    <div class="code">
+      <div class="code-head"><span>main.go · pluginkit</span><span>GOOS=wasip1 GOARCH=wasm</span></div>
+<pre><code><span class="k">func</span> describe() pluginkit.Description {
+	<span class="k">return</span> pluginkit.Description{
+		Name:    <span class="s">"my-plugin"</span>,
+		Version: <span class="s">"0.1.0"</span>,
+		Title:   <span class="s">"My plugin"</span>,
+		Settings: []pluginkit.Setting{
+			{Key: <span class="s">"url"</span>, Type: pluginkit.TypeURL, Required: <span class="k">true</span>},
+			{Key: <span class="s">"token"</span>, Type: pluginkit.TypeSecret},
+		},
+		<span class="c">// {{plug.comment}}</span>
+		Hosts: []<span class="k">string</span>{<span class="s">"url"</span>},
+	}
+}
+
+<span class="k">func</span> discover(s pluginkit.Settings) ([]pluginkit.Object, <span class="k">error</span>) {
+	<span class="c">// {{plug.comment2}}</span>
+	<span class="k">return</span> []pluginkit.Object{{ID: <span class="s">"ap-1"</span>, Kind: pluginkit.KindNode,
+		Name: <span class="s">"office AP"</span>, State: pluginkit.StateUp}}, <span class="k">nil</span>
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="looks" aria-labelledby="h-looks">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">{{looks.eyebrow}}</p>
+      <h2 id="h-looks">{{looks.title}}</h2>
+      <p class="lead">{{looks.lead}}</p>
+    </div>
+    <div class="looks">
+      <figure style="margin:0"><div class="shot"><img src="{{base}}assets/shots/look-instrument-light.webp" width="1200" height="750" alt="{{alt.look1}}" loading="lazy"></div><p class="look-name">Instrument</p></figure>
+      <figure style="margin:0"><div class="shot"><img src="{{base}}assets/shots/look-glass-a-dark.webp" width="1200" height="750" alt="{{alt.look2}}" loading="lazy"></div><p class="look-name">Glass A</p></figure>
+      <figure style="margin:0"><div class="shot"><img src="{{base}}assets/shots/look-glass-b-dark.webp" width="1200" height="750" alt="{{alt.look3}}" loading="lazy"></div><p class="look-name">Glass B</p></figure>
+      <figure style="margin:0"><div class="shot phone">
+        <img class="is-light" src="{{base}}assets/shots/phone-{{shot}}-light.webp" width="780" height="1688" alt="{{alt.phone}}" loading="lazy">
+        <img class="is-dark" src="{{base}}assets/shots/phone-{{shot}}-dark.webp" width="780" height="1688" alt="{{alt.phone}}" loading="lazy">
+      </div><p class="look-name">{{looks.phone}}</p></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="try" aria-labelledby="h-try">
+  <div class="wrap try-grid">
+    <div>
+      <p class="eyebrow">{{try.eyebrow}}</p>
+      <h2 id="h-try">{{try.title}}</h2>
+      <p class="lead">{{try.lead}}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/rbferreira/epiak/releases/latest">{{try.cta}} <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="{{try.guide_url}}">{{try.cta2}}</a>
+      </div>
+      <p class="muted" style="margin-top:22px;font-size:14.5px">{{try.note}}</p>
+    </div>
+    <div class="stack">
+      <div class="code">
+        <div class="code-head"><span>{{try.demo_title}}</span><button class="copy-btn" type="button" data-copy="cmd-demo" data-done="{{try.copied}}">{{try.copy}}</button></div>
+<pre id="cmd-demo"><code><span class="c"># {{try.demo_comment}}</span>
+chmod +x epiak-linux-amd64
+./epiak-linux-amd64 demo</code></pre>
+      </div>
+      <div class="code">
+        <div class="code-head"><span>{{try.docker_title}}</span><button class="copy-btn" type="button" data-copy="cmd-docker" data-done="{{try.copied}}">{{try.copy}}</button></div>
+<pre id="cmd-docker"><code>docker run -d --name epiak --restart unless-stopped -p 8443:8443 \
+  -e EPIAK_ADMIN_PASSWORD='{{try.pw1}}' \
+  -e EPIAK_BACKUP_PASSWORD='{{try.pw2}}' \
+  -v epiak-data:/var/lib/epiak \
+  --sysctl net.ipv4.ping_group_range="0 65534" \
+  --cap-drop ALL --cap-add NET_RAW \
+  ghcr.io/rbferreira/epiak:latest</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div>
+      <a class="brand" href="{{home}}">EPIAK</a>
+      <br><small>{{foot.name}}</small>
+    </div>
+    <nav class="foot-links" aria-label="{{foot.label}}">
+      <a href="https://github.com/rbferreira/epiak">GitHub</a>
+      <a href="https://github.com/rbferreira/epiak/releases">{{foot.releases}}</a>
+      <a href="{{foot.guide_url}}">{{foot.guide}}</a>
+      <a href="https://github.com/rbferreira/epiak/blob/main/LICENSE">Apache-2.0</a>
+    </nav>
+  </div>
+  <div class="wrap" style="margin-top:14px"><small>{{foot.shots}}</small></div>
+</footer>
+
+<script src="{{base}}assets/site.js?v={{rev}}" defer></script>
+</body>
+</html>
