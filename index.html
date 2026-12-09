@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://epiak-project.rafalab.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Epiak">
-<meta property="og:title" content="Epiak: the depth of the big monitoring tools, in one light binary">
+<meta property="og:title" content="Epiak: big-league monitoring, in one light binary">
 <meta property="og:description" content="Epiak watches servers, networks and services, opens one incident per outage and says what probably broke. One binary that fits a Raspberry Pi, with plugins and AI built in. Open source, Apache-2.0.">
 <meta property="og:url" content="https://epiak-project.rafalab.dev/">
 <meta property="og:image" content="https://epiak-project.rafalab.dev/assets/share-en.png">
@@ -25,7 +25,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=4b309fd3ab">
+<link rel="stylesheet" href="assets/site.css?v=ff2de50a3a">
 <!-- The English root follows the browser's language unless the visitor picked one (epiak-site.lang); English when it is none of the three. -->
 <script>try{if("en"==="en"){var c=localStorage.getItem("epiak-site.lang");if(!c){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];for(var i=0;i<ls.length&&!c;i++){var l=(ls[i]||"").toLowerCase().slice(0,2);if(l==="en"||l==="pt"||l==="es")c=l}}if(c==="pt"||c==="es")location.replace(c+"/"+location.hash)}}catch(e){}</script>
 <script>try{var t=localStorage.getItem("epiak-site.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
@@ -150,7 +150,7 @@
       <article class="panel card"><h3>Notifications that know when to stop</h3><p>One conversation per incident. Escalation, routing, on-call schedules, quiet hours, and reminders until someone says “I’m on it”.</p><div class="tags"><span class="tag">Telegram</span><span class="tag">email</span><span class="tag">ntfy</span><span class="tag">Discord</span><span class="tag">Slack</span><span class="tag">webhook</span></div></article>
       <article class="panel card"><h3>Containers, ports and host health</h3><p>Docker containers, pending updates and reboots, listening ports and the firewall: a new port that other machines reach opens an incident.</p><div class="tags"><span class="tag">Docker</span><span class="tag">Podman</span><span class="tag">firewall</span></div></article>
       <article class="panel card"><h3>SLA that stays exact</h3><p>Availability is kept as counts, so a report on five-year-old data is as exact as yesterday’s. Minimums and maximums survive as data ages.</p><div class="tags"><span class="tag">SLA</span><span class="tag">5 years</span></div></article>
-      <article class="panel card"><h3>Status page, phone and wall</h3><p>A public status page, an incident flow designed for the phone that installs as an app, and a panel mode for a TV.</p><div class="tags"><span class="tag">/status</span><span class="tag">PWA</span><span class="tag">TV panel</span></div></article>
+      <article class="panel card"><h3>Status page, phone and TV</h3><p>A public status page, an incident flow designed for the phone that installs as an app, and a panel mode for a TV.</p><div class="tags"><span class="tag">/status</span><span class="tag">PWA</span><span class="tag">TV panel</span></div></article>
       <article class="panel card"><h3>Safe to run</h3><p>Users and roles, two-step sign-in, API tokens, an audit log, encrypted backups to S3 or SFTP, and a way to move to another machine.</p><div class="tags"><span class="tag">2FA</span><span class="tag">S3</span><span class="tag">SFTP</span><span class="tag">YAML</span></div></article>
     </div>
   </div>
@@ -237,7 +237,7 @@
             <span class="state" data-waiting="Waiting" data-done="Done" data-declined="Rejected">Waiting</span>
           </div>
           <p>Put the host gpu1 in maintenance for 2 h, from now, with the note “driver update”: meanwhile its failures open no incident and send no message.</p>
-          <p class="note" data-waiting="Nothing changes until you approve it." data-done="Made in your name, as from its own screen; the audit log has it." data-declined="You rejected it. Nothing changed.">Nothing changes until you approve it.</p>
+          <p class="note" data-waiting="Nothing changes until you approve it." data-done="Made in your name, the same way as from its screen; the audit log has it." data-declined="You rejected it. Nothing changed.">Nothing changes until you approve it.</p>
           <div class="btns">
             <button class="btn btn-primary" type="button" data-decide="done">Approve</button>
             <button class="btn btn-ghost" type="button" data-decide="declined">Reject</button>
@@ -293,7 +293,7 @@
     <div class="sec-head">
       <p class="eyebrow">Calm until something breaks</p>
       <h2 id="h-looks">Colour only where something is wrong.</h2>
-      <p class="lead">A screen where everything works is quiet and nearly gray; an open critical alert is the one red thing on it. Light or dark, in three looks, on a desk, a phone or the wall. The interface speaks English and Brazilian Portuguese.</p>
+      <p class="lead">A screen where everything works is quiet and nearly gray; an open critical alert is the one red thing on it. Light or dark, in three looks, on a computer, a phone or a TV on the wall, in panel mode. The interface speaks English and Brazilian Portuguese.</p>
     </div>
     <div class="looks">
       <figure style="margin:0"><div class="shot"><img src="assets/shots/look-instrument-light.webp" width="1440" height="900" alt="The Instrument look, light: square corners and solid panels" loading="lazy"></div><p class="look-name">Instrument</p></figure>
@@ -358,6 +358,6 @@ curl -fsSL https://epiak-project.rafalab.dev/demo.sh | sh</code></pre>
   <div class="wrap" style="margin-top:14px"><small>Every picture on this page is a screen of epiak demo, whose homelab is generated.</small></div>
 </footer>
 
-<script src="assets/site.js?v=4b309fd3ab" defer></script>
+<script src="assets/site.js?v=ff2de50a3a" defer></script>
 </body>
 </html>

@@ -160,7 +160,7 @@
     var n = cards.length, step = 360 / n, R = 1000, cw = 820, picked = null, lbAt = 0;
     var st = { angle: 0, target: 0, vel: 0, press: null, active: -1, raf: 0, last: 0 };
     var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var SPRING = 118, DAMP = 2 * Math.sqrt(SPRING), RAD = Math.PI / 180;
+    var SPRING = 118, DAMP = 2 * Math.sqrt(SPRING), RAD = Math.PI / 180, TILT = 3;
 
     function pageTheme() {
       var t = root.getAttribute("data-theme");
@@ -170,25 +170,36 @@
     function theme() { return picked || pageTheme(); }
     function src(card, size) { return card.querySelector("img").getAttribute("data-shot") + theme() + "-" + size + ".webp"; }
     function paint() {
-      cards.forEach(function (c) { c.querySelector("img").src = src(c, 1440); });
+      cards.forEach(function (c) {
+        var img = c.querySelector("img");
+        img.srcset = src(c, 1440) + " 1440w, " + src(c, 2880) + " 2880w"; // a sharp front card on a dense screen
+        img.src = src(c, 1440);
+      });
       document.querySelectorAll("[data-gal-theme]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-gal-theme") === theme() ? "true" : "false"); });
       if (box && box.open) show(lbAt);
     }
     function measure() {
       var w = ring.getBoundingClientRect().width;
-      cw = Math.round(Math.min(w * (w < 700 ? 0.8 : 0.64), 860));
+      cw = Math.floor(Math.min(w * (w < 700 ? 0.8 : 0.64), 864) / 16) * 16; // a multiple of 16: whole pixels everywhere
+      cards.forEach(function (c) { c.querySelector("img").sizes = cw + "px"; });
       R = (cw + Math.max(24, cw * 0.04)) / (2 * Math.sin(Math.PI / n));
       ring.style.setProperty("--cw", cw + "px");
-      camera.style.transform = "translateY(" + (-R * Math.sin(3 * RAD)).toFixed(1) + "px) translateZ(" + -R + "px) rotateX(-3deg)"; // the tilt would drop the front card
+      // The camera looks down 3°; moving it back by R·cos and up by R·sin puts the front card's centre
+      // exactly on the screen plane, at scale 1, so it is drawn pixel for pixel (its own -3° is undone in
+      // render). Half a pixel of an odd width is moved too.
+      var dx = Math.round(w / 2) - w / 2;
+      camera.style.transform = "translate3d(" + dx + "px, " + (-R * Math.sin(TILT * RAD)).toFixed(3) + "px, " + (-R * Math.cos(TILT * RAD)).toFixed(3) + "px) rotateX(" + -TILT + "deg)";
       render();
     }
     function index() { return ((Math.round(-st.angle / step) % n) + n) % n; }
     function render() {
       rot.style.transform = "rotateY(" + st.angle + "deg)";
       cards.forEach(function (c, i) {
-        c.style.transform = "rotateY(" + i * step + "deg) translateZ(" + R + "px)";
         var world = ((i * step + st.angle) % 360 + 540) % 360 - 180;
         var facing = Math.cos(world * RAD);
+        // The card facing you undoes the camera's tilt, so it stands flat and sharp; the others keep it.
+        var level = TILT * Math.pow(Math.max(0, facing), 6);
+        c.style.transform = "rotateY(" + i * step + "deg) translateZ(" + R + "px) rotateX(" + level.toFixed(3) + "deg)";
         c.style.setProperty("--fade", (0.72 * Math.pow((1 - facing) / 2, 0.9)).toFixed(3));
       });
       var a = index();
