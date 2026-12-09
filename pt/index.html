@@ -25,7 +25,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=48396a65e1">
+<link rel="stylesheet" href="../assets/site.css?v=0cf7eca756">
 <!-- The English root follows the browser's language unless the visitor picked one (epiak-site.lang); English when it is none of the three. -->
 <script>try{if("pt"==="en"){var c=localStorage.getItem("epiak-site.lang");if(!c){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];for(var i=0;i<ls.length&&!c;i++){var l=(ls[i]||"").toLowerCase().slice(0,2);if(l==="en"||l==="pt"||l==="es")c=l}}if(c==="pt"||c==="es")location.replace(c+"/"+location.hash)}}catch(e){}</script>
 <script>try{var t=localStorage.getItem("epiak-site.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
@@ -42,6 +42,7 @@
     <nav class="nav" id="nav" aria-label="Seções">
       <a href="#light">Leve</a>
       <a href="#features">Recursos</a>
+      <a href="#screens">Telas</a>
       <a href="#ai">IA</a>
       <a href="#plugins">Plugins</a>
       <a href="#try">Experimentar</a>
@@ -70,6 +71,7 @@
 <nav class="sheet" id="sheet" aria-label="Seções" hidden>
   <a href="#light">Leve</a>
   <a href="#features">Recursos</a>
+  <a href="#screens">Telas</a>
   <a href="#ai">IA</a>
   <a href="#plugins">Plugins</a>
   <a href="#try">Experimentar</a>
@@ -81,7 +83,7 @@
   <div class="wrap">
     <div class="hero-grid" data-enter>
       <p class="eyebrow">Monitoramento open source para servidores, redes e serviços</p>
-      <h1 id="h-hero"><span class="visually-hidden">Monitoramento de gente grande para os seus servidores, contêineres, serviços, sites, certificados e nós Proxmox. E cabe num Raspberry Pi.</span><span aria-hidden="true">Monitoramento de gente grande para os seus <span class="rot" data-rot><span class="on">servidores.</span><span>contêineres.</span><span>serviços.</span><span>sites.</span><span>certificados.</span><span>nós Proxmox.</span></span></span><span class="h1-sub" aria-hidden="true">E cabe num Raspberry Pi.</span></h1>
+      <h1 id="h-hero"><span class="visually-hidden">Monitoramento de gente grande para os seus servidores, contêineres, serviços, sites, links, dispositivos, certificados e nós Proxmox. E cabe num Raspberry Pi.</span><span aria-hidden="true">Monitoramento de gente grande para os seus <span class="rot" data-rot><span class="on">servidores.</span><span>contêineres.</span><span>serviços.</span><span>sites.</span><span>links.</span><span>dispositivos.</span><span>certificados.</span><span>nós Proxmox.</span></span></span><span class="h1-sub" aria-hidden="true">E cabe num Raspberry Pi.</span></h1>
       <div class="hero-side">
         <button class="rot-pause" type="button" data-label-pause="Pausar a palavra que troca" data-label-play="Retomar a palavra que troca">Pausar a palavra que troca</button>
         <p class="lead">O Epiak tem o alcance do Zabbix, do Prometheus e do Checkmk e o peso do Uptime Kuma, num binário só. Ele só fala quando importa, um incidente e uma notificação, com a causa provável e o que resolveu da última vez. Plugins e IA já vêm dentro.</p>
@@ -152,6 +154,56 @@
       <article class="panel card"><h3>Seguro de rodar</h3><p>Usuários e papéis, login em duas etapas, tokens de API, registro de auditoria, backups cifrados para S3 ou SFTP, e um jeito de mudar de máquina.</p><div class="tags"><span class="tag">2FA</span><span class="tag">S3</span><span class="tag">SFTP</span><span class="tag">YAML</span></div></article>
     </div>
   </div>
+</section>
+
+<section class="sec" id="screens" aria-labelledby="h-screens">
+  <div class="wrap">
+    <p class="eyebrow">Telas</p>
+    <h2 id="h-screens">Veja antes de instalar.</h2>
+    <p class="lead">As telas do demo, com dados inventados, no tema claro e no escuro. Clique numa tela para ampliar.</p>
+    <div class="gal-tools">
+      <div class="seg" role="group" aria-label="Tema das telas"><button type="button" data-gal-theme="light" aria-pressed="true">Claro</button><button type="button" data-gal-theme="dark" aria-pressed="false">Escuro</button></div>
+      <div class="gal-steps"><button type="button" data-gal-step="-1" aria-label="Tela anterior">←</button><button type="button" data-gal-step="1" aria-label="Próxima tela">→</button></div>
+    </div>
+    <div class="gal" data-gal tabindex="0" role="region" aria-label="Veja antes de instalar.">
+        <figure class="gal-item">
+          <button class="gal-open" type="button" data-gal-open="0" aria-label="Ampliar: Visão geral"><img data-shot="../assets/shots/overview-pt-" src="../assets/shots/overview-pt-light-1440.webp" width="1440" height="900" alt="Visão geral" loading="lazy"></button>
+          <figcaption><b>Visão geral</b> O que está fora agora, a nota de saúde da rede e a linha do tempo, numa tela só.</figcaption>
+        </figure>
+        <figure class="gal-item">
+          <button class="gal-open" type="button" data-gal-open="1" aria-label="Ampliar: Um incidente"><img data-shot="../assets/shots/incident-pt-" src="../assets/shots/incident-pt-light-1440.webp" width="1440" height="900" alt="Um incidente" loading="lazy"></button>
+          <figcaption><b>Um incidente</b> A causa provável com os fatos citados, o que foi afetado e o que resolveu da última vez.</figcaption>
+        </figure>
+        <figure class="gal-item">
+          <button class="gal-open" type="button" data-gal-open="2" aria-label="Ampliar: Hosts"><img data-shot="../assets/shots/hosts-pt-" src="../assets/shots/hosts-pt-light-1440.webp" width="1440" height="900" alt="Hosts" loading="lazy"></button>
+          <figcaption><b>Hosts</b> Cada máquina com CPU, memória e disco, e primeiro o que precisa de atenção.</figcaption>
+        </figure>
+        <figure class="gal-item">
+          <button class="gal-open" type="button" data-gal-open="3" aria-label="Ampliar: Página do host"><img data-shot="../assets/shots/host-pt-" src="../assets/shots/host-pt-light-1440.webp" width="1440" height="900" alt="Página do host" loading="lazy"></button>
+          <figcaption><b>Página do host</b> Pacote, saúde, temperatura, previsão de disco, verificações de saúde e gráficos de uma máquina.</figcaption>
+        </figure>
+        <figure class="gal-item">
+          <button class="gal-open" type="button" data-gal-open="4" aria-label="Ampliar: Mapa da rede"><img data-shot="../assets/shots/map-pt-" src="../assets/shots/map-pt-light-1440.webp" width="1440" height="900" alt="Mapa da rede" loading="lazy"></button>
+          <figcaption><b>Mapa da rede</b> A rede como uma árvore: cada host sob o que o hospeda ou de que depende.</figcaption>
+        </figure>
+        <figure class="gal-item">
+          <button class="gal-open" type="button" data-gal-open="5" aria-label="Ampliar: Contêineres"><img data-shot="../assets/shots/containers-pt-" src="../assets/shots/containers-pt-light-1440.webp" width="1440" height="900" alt="Contêineres" loading="lazy"></button>
+          <figcaption><b>Contêineres</b> Todos os contêineres de todos os hosts, primeiro os que precisam de atenção.</figcaption>
+        </figure>
+        <figure class="gal-item">
+          <button class="gal-open" type="button" data-gal-open="6" aria-label="Ampliar: Insights"><img data-shot="../assets/shots/insights-pt-" src="../assets/shots/insights-pt-light-1440.webp" width="1440" height="900" alt="Insights" loading="lazy"></button>
+          <figcaption><b>Insights</b> Como os incidentes se comportaram no período, comparado ao período anterior.</figcaption>
+        </figure>
+        <figure class="gal-item">
+          <button class="gal-open" type="button" data-gal-open="7" aria-label="Ampliar: Disponibilidade"><img data-shot="../assets/shots/availability-pt-" src="../assets/shots/availability-pt-light-1440.webp" width="1440" height="900" alt="Disponibilidade" loading="lazy"></button>
+          <figcaption><b>Disponibilidade</b> Quanto tempo cada host e checagem ficou no ar, com relatório em PDF ou CSV.</figcaption>
+        </figure>
+    </div>
+  </div>
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lb-cap">
+    <div class="lb-bar"><p id="lb-cap"></p><div class="seg" role="group" aria-label="Tema das telas"><button type="button" data-gal-theme="light" aria-pressed="true">Claro</button><button type="button" data-gal-theme="dark" aria-pressed="false">Escuro</button></div><button class="lb-close" type="button" aria-label="Fechar">✕</button></div>
+    <div class="lb-stage"><button class="lb-step" type="button" data-lb-step="-1" aria-label="Tela anterior">←</button><img id="lb-img" alt=""><button class="lb-step" type="button" data-lb-step="1" aria-label="Próxima tela">→</button></div>
+  </dialog>
 </section>
 
 <section class="sec" id="more" aria-labelledby="h-more">
@@ -283,9 +335,9 @@
     <div class="stack">
       <div class="code">
         <div class="code-head"><span>O demo</span><button class="copy-btn" type="button" data-copy="cmd-demo" data-done="Copiado">Copiar</button></div>
-<pre id="cmd-demo"><code><span class="c"># o servidor da última release (amd64 ou arm64)</span>
-chmod +x epiak-linux-amd64
-./epiak-linux-amd64 demo</code></pre>
+<pre id="cmd-demo" tabindex="0"><code><span class="c"># baixa o servidor da última versão, confere o checksum e sobe o demo (Linux, amd64 ou arm64)</span>
+curl -fsSL https://epiak-project.rafalab.dev/demo.sh | sh</code></pre>
+        <p class="code-note">Abra o endereço que aparecer e entre com a senha mostrada. Ctrl+C para o demo e apaga tudo.</p>
       </div>
       <div class="code">
         <div class="code-head"><span>Um contêiner</span><button class="copy-btn" type="button" data-copy="cmd-docker" data-done="Copiado">Copiar</button></div>
@@ -319,6 +371,6 @@ chmod +x epiak-linux-amd64
   <div class="wrap" style="margin-top:14px"><small>Toda imagem desta página é uma tela do epiak demo, cujo homelab é gerado.</small></div>
 </footer>
 
-<script src="../assets/site.js?v=48396a65e1" defer></script>
+<script src="../assets/site.js?v=0cf7eca756" defer></script>
 </body>
 </html>

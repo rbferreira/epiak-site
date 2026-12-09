@@ -25,7 +25,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=48396a65e1">
+<link rel="stylesheet" href="assets/site.css?v=0cf7eca756">
 <!-- The English root follows the browser's language unless the visitor picked one (epiak-site.lang); English when it is none of the three. -->
 <script>try{if("en"==="en"){var c=localStorage.getItem("epiak-site.lang");if(!c){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];for(var i=0;i<ls.length&&!c;i++){var l=(ls[i]||"").toLowerCase().slice(0,2);if(l==="en"||l==="pt"||l==="es")c=l}}if(c==="pt"||c==="es")location.replace(c+"/"+location.hash)}}catch(e){}</script>
 <script>try{var t=localStorage.getItem("epiak-site.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
@@ -42,6 +42,7 @@
     <nav class="nav" id="nav" aria-label="Sections">
       <a href="#light">Light</a>
       <a href="#features">Features</a>
+      <a href="#screens">Screens</a>
       <a href="#ai">AI</a>
       <a href="#plugins">Plugins</a>
       <a href="#try">Try it</a>
@@ -70,6 +71,7 @@
 <nav class="sheet" id="sheet" aria-label="Sections" hidden>
   <a href="#light">Light</a>
   <a href="#features">Features</a>
+  <a href="#screens">Screens</a>
   <a href="#ai">AI</a>
   <a href="#plugins">Plugins</a>
   <a href="#try">Try it</a>
@@ -81,7 +83,7 @@
   <div class="wrap">
     <div class="hero-grid" data-enter>
       <p class="eyebrow">Open-source monitoring for servers, networks and services</p>
-      <h1 id="h-hero"><span class="visually-hidden">Big-league monitoring for your servers, containers, services, websites, certificates and Proxmox nodes. And it fits on a Raspberry Pi.</span><span aria-hidden="true">Big-league monitoring for your <span class="rot" data-rot><span class="on">servers.</span><span>containers.</span><span>services.</span><span>websites.</span><span>certificates.</span><span>Proxmox nodes.</span></span></span><span class="h1-sub" aria-hidden="true">And it fits on a Raspberry Pi.</span></h1>
+      <h1 id="h-hero"><span class="visually-hidden">Big-league monitoring for your servers, containers, services, websites, links, devices, certificates and Proxmox nodes. And it fits on a Raspberry Pi.</span><span aria-hidden="true">Big-league monitoring for your <span class="rot" data-rot><span class="on">servers.</span><span>containers.</span><span>services.</span><span>websites.</span><span>links.</span><span>devices.</span><span>certificates.</span><span>Proxmox nodes.</span></span></span><span class="h1-sub" aria-hidden="true">And it fits on a Raspberry Pi.</span></h1>
       <div class="hero-side">
         <button class="rot-pause" type="button" data-label-pause="Pause the changing word" data-label-play="Play the changing word">Pause the changing word</button>
         <p class="lead">Epiak has the reach of Zabbix, Prometheus and Checkmk and the weight of Uptime Kuma, in a single binary. It speaks up only when it matters, one incident and one notification, with a probable cause and what fixed it last time. Plugins and AI come built in.</p>
@@ -152,6 +154,56 @@
       <article class="panel card"><h3>Safe to run</h3><p>Users and roles, two-step sign-in, API tokens, an audit log, encrypted backups to S3 or SFTP, and a way to move to another machine.</p><div class="tags"><span class="tag">2FA</span><span class="tag">S3</span><span class="tag">SFTP</span><span class="tag">YAML</span></div></article>
     </div>
   </div>
+</section>
+
+<section class="sec" id="screens" aria-labelledby="h-screens">
+  <div class="wrap">
+    <p class="eyebrow">Screens</p>
+    <h2 id="h-screens">See it before you install it.</h2>
+    <p class="lead">The demo’s screens, on made-up data, in the light and the dark theme. Click a screen to enlarge it.</p>
+    <div class="gal-tools">
+      <div class="seg" role="group" aria-label="Theme of the screens"><button type="button" data-gal-theme="light" aria-pressed="true">Light</button><button type="button" data-gal-theme="dark" aria-pressed="false">Dark</button></div>
+      <div class="gal-steps"><button type="button" data-gal-step="-1" aria-label="Previous screen">←</button><button type="button" data-gal-step="1" aria-label="Next screen">→</button></div>
+    </div>
+    <div class="gal" data-gal tabindex="0" role="region" aria-label="See it before you install it.">
+        <figure class="gal-item">
+          <button class="gal-open" type="button" data-gal-open="0" aria-label="Enlarge: Overview"><img data-shot="assets/shots/overview-en-" src="assets/shots/overview-en-light-1440.webp" width="1440" height="900" alt="Overview" loading="lazy"></button>
+          <figcaption><b>Overview</b> What is down now, the network’s health score and the timeline, on one screen.</figcaption>
+        </figure>
+        <figure class="gal-item">
+          <button class="gal-open" type="button" data-gal-open="1" aria-label="Enlarge: An incident"><img data-shot="assets/shots/incident-en-" src="assets/shots/incident-en-light-1440.webp" width="1440" height="900" alt="An incident" loading="lazy"></button>
+          <figcaption><b>An incident</b> The probable cause with its facts cited, what else was affected and what fixed it last time.</figcaption>
+        </figure>
+        <figure class="gal-item">
+          <button class="gal-open" type="button" data-gal-open="2" aria-label="Enlarge: Hosts"><img data-shot="assets/shots/hosts-en-" src="assets/shots/hosts-en-light-1440.webp" width="1440" height="900" alt="Hosts" loading="lazy"></button>
+          <figcaption><b>Hosts</b> Every machine with its CPU, memory and disk, what needs attention first.</figcaption>
+        </figure>
+        <figure class="gal-item">
+          <button class="gal-open" type="button" data-gal-open="3" aria-label="Enlarge: A host’s page"><img data-shot="assets/shots/host-en-" src="assets/shots/host-en-light-1440.webp" width="1440" height="900" alt="A host’s page" loading="lazy"></button>
+          <figcaption><b>A host’s page</b> Package, health, temperature, disk forecast, health checks and charts of one machine.</figcaption>
+        </figure>
+        <figure class="gal-item">
+          <button class="gal-open" type="button" data-gal-open="4" aria-label="Enlarge: Network map"><img data-shot="assets/shots/map-en-" src="assets/shots/map-en-light-1440.webp" width="1440" height="900" alt="Network map" loading="lazy"></button>
+          <figcaption><b>Network map</b> The network as a tree: each host under what hosts it or what it depends on.</figcaption>
+        </figure>
+        <figure class="gal-item">
+          <button class="gal-open" type="button" data-gal-open="5" aria-label="Enlarge: Containers"><img data-shot="assets/shots/containers-en-" src="assets/shots/containers-en-light-1440.webp" width="1440" height="900" alt="Containers" loading="lazy"></button>
+          <figcaption><b>Containers</b> Every container of every host, the ones that need attention first.</figcaption>
+        </figure>
+        <figure class="gal-item">
+          <button class="gal-open" type="button" data-gal-open="6" aria-label="Enlarge: Insights"><img data-shot="assets/shots/insights-en-" src="assets/shots/insights-en-light-1440.webp" width="1440" height="900" alt="Insights" loading="lazy"></button>
+          <figcaption><b>Insights</b> How incidents behaved over the period, compared with the one before.</figcaption>
+        </figure>
+        <figure class="gal-item">
+          <button class="gal-open" type="button" data-gal-open="7" aria-label="Enlarge: Availability"><img data-shot="assets/shots/availability-en-" src="assets/shots/availability-en-light-1440.webp" width="1440" height="900" alt="Availability" loading="lazy"></button>
+          <figcaption><b>Availability</b> How long each host and check was up, with a PDF or CSV report.</figcaption>
+        </figure>
+    </div>
+  </div>
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lb-cap">
+    <div class="lb-bar"><p id="lb-cap"></p><div class="seg" role="group" aria-label="Theme of the screens"><button type="button" data-gal-theme="light" aria-pressed="true">Light</button><button type="button" data-gal-theme="dark" aria-pressed="false">Dark</button></div><button class="lb-close" type="button" aria-label="Close">✕</button></div>
+    <div class="lb-stage"><button class="lb-step" type="button" data-lb-step="-1" aria-label="Previous screen">←</button><img id="lb-img" alt=""><button class="lb-step" type="button" data-lb-step="1" aria-label="Next screen">→</button></div>
+  </dialog>
 </section>
 
 <section class="sec" id="more" aria-labelledby="h-more">
@@ -283,9 +335,9 @@
     <div class="stack">
       <div class="code">
         <div class="code-head"><span>The demo</span><button class="copy-btn" type="button" data-copy="cmd-demo" data-done="Copied">Copy</button></div>
-<pre id="cmd-demo"><code><span class="c"># the server from the latest release (amd64 or arm64)</span>
-chmod +x epiak-linux-amd64
-./epiak-linux-amd64 demo</code></pre>
+<pre id="cmd-demo" tabindex="0"><code><span class="c"># downloads the latest release’s server, checks its checksum and starts the demo (Linux, amd64 or arm64)</span>
+curl -fsSL https://epiak-project.rafalab.dev/demo.sh | sh</code></pre>
+        <p class="code-note">Open the address it prints and log in with the password shown. Ctrl+C stops the demo and removes everything.</p>
       </div>
       <div class="code">
         <div class="code-head"><span>A container</span><button class="copy-btn" type="button" data-copy="cmd-docker" data-done="Copied">Copy</button></div>
@@ -319,6 +371,6 @@ chmod +x epiak-linux-amd64
   <div class="wrap" style="margin-top:14px"><small>Every picture on this page is a screen of epiak demo, whose homelab is generated.</small></div>
 </footer>
 
-<script src="assets/site.js?v=48396a65e1" defer></script>
+<script src="assets/site.js?v=0cf7eca756" defer></script>
 </body>
 </html>

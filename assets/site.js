@@ -144,4 +144,68 @@
     var live = document.getElementById("chat-live");
     if (live) live.textContent = state.textContent + ". " + note.textContent;
   }
+
+  // The screens: one theme for the carousel and the enlarged view; it follows the page's theme until
+  // the visitor picks one. Arrows and the arrow keys move by one screen.
+  (function () {
+    var gal = document.querySelector("[data-gal]");
+    if (!gal) return;
+    var imgs = gal.querySelectorAll("img[data-shot]");
+    var box = document.getElementById("lightbox");
+    var big = document.getElementById("lb-img");
+    var cap = document.getElementById("lb-cap");
+    var picked = null, at = 0;
+    function pageTheme() {
+      var t = root.getAttribute("data-theme");
+      if (t === "light" || t === "dark") return t;
+      return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    function theme() { return picked || pageTheme(); }
+    function paint() {
+      var t = theme();
+      for (var i = 0; i < imgs.length; i++) imgs[i].src = imgs[i].getAttribute("data-shot") + t + "-1440.webp";
+      var segs = document.querySelectorAll("[data-gal-theme]");
+      for (var j = 0; j < segs.length; j++) segs[j].setAttribute("aria-pressed", segs[j].getAttribute("data-gal-theme") === t ? "true" : "false");
+      if (box && box.open) show(at);
+    }
+    function show(i) {
+      at = (i + imgs.length) % imgs.length;
+      var img = imgs[at], fig = img.closest("figure");
+      big.src = img.getAttribute("data-shot") + theme() + "-2880.webp";
+      big.alt = img.alt;
+      var fc = fig.querySelector("figcaption"), b = document.createElement("b");
+      b.textContent = fc.querySelector("b").textContent;
+      cap.replaceChildren(b, " " + fc.lastChild.textContent.trim());
+    }
+    function step(d) {
+      var item = gal.querySelector(".gal-item");
+      if (item) gal.scrollBy({ left: d * (item.getBoundingClientRect().width + 20), behavior: "smooth" });
+    }
+    paint();
+    document.addEventListener("click", function (ev) {
+      var t = ev.target.closest ? ev.target.closest("button") : null;
+      if (!t) return;
+      if (t.hasAttribute("data-theme-set")) { setTimeout(paint, 0); return; }
+      if (t.hasAttribute("data-gal-theme")) { picked = t.getAttribute("data-gal-theme"); paint(); return; }
+      if (t.hasAttribute("data-gal-step")) { step(+t.getAttribute("data-gal-step")); return; }
+      if (t.hasAttribute("data-gal-open") && box && box.showModal) { show(+t.getAttribute("data-gal-open")); box.showModal(); return; }
+      if (t.hasAttribute("data-lb-step")) { show(at + (+t.getAttribute("data-lb-step"))); return; }
+      if (t.classList.contains("lb-close") && box) box.close();
+    });
+    gal.addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowRight") { step(1); ev.preventDefault(); }
+      if (ev.key === "ArrowLeft") { step(-1); ev.preventDefault(); }
+    });
+    if (box) {
+      box.addEventListener("keydown", function (ev) {
+        if (ev.key === "ArrowRight") show(at + 1);
+        if (ev.key === "ArrowLeft") show(at - 1);
+      });
+      box.addEventListener("click", function (ev) { if (ev.target === box) box.close(); });
+    }
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      if (mq.addEventListener) mq.addEventListener("change", function () { if (!picked) paint(); });
+    }
+  })();
 })();

@@ -25,7 +25,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=48396a65e1">
+<link rel="stylesheet" href="../assets/site.css?v=0cf7eca756">
 <!-- The English root follows the browser's language unless the visitor picked one (epiak-site.lang); English when it is none of the three. -->
 <script>try{if("es"==="en"){var c=localStorage.getItem("epiak-site.lang");if(!c){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];for(var i=0;i<ls.length&&!c;i++){var l=(ls[i]||"").toLowerCase().slice(0,2);if(l==="en"||l==="pt"||l==="es")c=l}}if(c==="pt"||c==="es")location.replace(c+"/"+location.hash)}}catch(e){}</script>
 <script>try{var t=localStorage.getItem("epiak-site.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
@@ -42,6 +42,7 @@
     <nav class="nav" id="nav" aria-label="Secciones">
       <a href="#light">Ligero</a>
       <a href="#features">Funciones</a>
+      <a href="#screens">Pantallas</a>
       <a href="#ai">IA</a>
       <a href="#plugins">Plugins</a>
       <a href="#try">Probar</a>
@@ -70,6 +71,7 @@
 <nav class="sheet" id="sheet" aria-label="Secciones" hidden>
   <a href="#light">Ligero</a>
   <a href="#features">Funciones</a>
+  <a href="#screens">Pantallas</a>
   <a href="#ai">IA</a>
   <a href="#plugins">Plugins</a>
   <a href="#try">Probar</a>
@@ -81,7 +83,7 @@
   <div class="wrap">
     <div class="hero-grid" data-enter>
       <p class="eyebrow">Monitoreo de código abierto para servidores, redes y servicios</p>
-      <h1 id="h-hero"><span class="visually-hidden">Monitoreo de primera para tus servidores, contenedores, servicios, sitios web, certificados y nodos Proxmox. Y cabe en una Raspberry Pi.</span><span aria-hidden="true">Monitoreo de primera para tus <span class="rot" data-rot><span class="on">servidores.</span><span>contenedores.</span><span>servicios.</span><span>sitios web.</span><span>certificados.</span><span>nodos Proxmox.</span></span></span><span class="h1-sub" aria-hidden="true">Y cabe en una Raspberry Pi.</span></h1>
+      <h1 id="h-hero"><span class="visually-hidden">Monitoreo de primera para tus servidores, contenedores, servicios, sitios web, enlaces, dispositivos, certificados y nodos Proxmox. Y cabe en una Raspberry Pi.</span><span aria-hidden="true">Monitoreo de primera para tus <span class="rot" data-rot><span class="on">servidores.</span><span>contenedores.</span><span>servicios.</span><span>sitios web.</span><span>enlaces.</span><span>dispositivos.</span><span>certificados.</span><span>nodos Proxmox.</span></span></span><span class="h1-sub" aria-hidden="true">Y cabe en una Raspberry Pi.</span></h1>
       <div class="hero-side">
         <button class="rot-pause" type="button" data-label-pause="Pausar la palabra que cambia" data-label-play="Reanudar la palabra que cambia">Pausar la palabra que cambia</button>
         <p class="lead">Epiak tiene el alcance de Zabbix, Prometheus y Checkmk y el peso de Uptime Kuma, en un solo binario. Solo habla cuando importa, un incidente y una notificación, con la causa probable y lo que lo resolvió la última vez. Plugins e IA ya vienen dentro.</p>
@@ -152,6 +154,56 @@
       <article class="panel card"><h3>Seguro de operar</h3><p>Usuarios y roles, inicio de sesión en dos pasos, tokens de API, registro de auditoría, copias cifradas a S3 o SFTP, y una forma de mudarse a otra máquina.</p><div class="tags"><span class="tag">2FA</span><span class="tag">S3</span><span class="tag">SFTP</span><span class="tag">YAML</span></div></article>
     </div>
   </div>
+</section>
+
+<section class="sec" id="screens" aria-labelledby="h-screens">
+  <div class="wrap">
+    <p class="eyebrow">Pantallas</p>
+    <h2 id="h-screens">Míralo antes de instalarlo.</h2>
+    <p class="lead">Las pantallas del demo, con datos inventados, en el tema claro y en el oscuro. Haz clic en una pantalla para ampliarla. La interfaz de Epiak no tiene español, así que se muestran en inglés.</p>
+    <div class="gal-tools">
+      <div class="seg" role="group" aria-label="Tema de las pantallas"><button type="button" data-gal-theme="light" aria-pressed="true">Claro</button><button type="button" data-gal-theme="dark" aria-pressed="false">Oscuro</button></div>
+      <div class="gal-steps"><button type="button" data-gal-step="-1" aria-label="Pantalla anterior">←</button><button type="button" data-gal-step="1" aria-label="Pantalla siguiente">→</button></div>
+    </div>
+    <div class="gal" data-gal tabindex="0" role="region" aria-label="Míralo antes de instalarlo.">
+        <figure class="gal-item">
+          <button class="gal-open" type="button" data-gal-open="0" aria-label="Ampliar: Vista general"><img data-shot="../assets/shots/overview-en-" src="../assets/shots/overview-en-light-1440.webp" width="1440" height="900" alt="Vista general" loading="lazy"></button>
+          <figcaption><b>Vista general</b> Lo que está caído ahora, la nota de salud de la red y la línea de tiempo, en una sola pantalla.</figcaption>
+        </figure>
+        <figure class="gal-item">
+          <button class="gal-open" type="button" data-gal-open="1" aria-label="Ampliar: Un incidente"><img data-shot="../assets/shots/incident-en-" src="../assets/shots/incident-en-light-1440.webp" width="1440" height="900" alt="Un incidente" loading="lazy"></button>
+          <figcaption><b>Un incidente</b> La causa probable con los hechos citados, lo que se vio afectado y lo que lo resolvió la última vez.</figcaption>
+        </figure>
+        <figure class="gal-item">
+          <button class="gal-open" type="button" data-gal-open="2" aria-label="Ampliar: Hosts"><img data-shot="../assets/shots/hosts-en-" src="../assets/shots/hosts-en-light-1440.webp" width="1440" height="900" alt="Hosts" loading="lazy"></button>
+          <figcaption><b>Hosts</b> Cada máquina con CPU, memoria y disco, primero lo que necesita atención.</figcaption>
+        </figure>
+        <figure class="gal-item">
+          <button class="gal-open" type="button" data-gal-open="3" aria-label="Ampliar: La página de un host"><img data-shot="../assets/shots/host-en-" src="../assets/shots/host-en-light-1440.webp" width="1440" height="900" alt="La página de un host" loading="lazy"></button>
+          <figcaption><b>La página de un host</b> Paquete, salud, temperatura, previsión de disco, comprobaciones de salud y gráficos de una máquina.</figcaption>
+        </figure>
+        <figure class="gal-item">
+          <button class="gal-open" type="button" data-gal-open="4" aria-label="Ampliar: Mapa de la red"><img data-shot="../assets/shots/map-en-" src="../assets/shots/map-en-light-1440.webp" width="1440" height="900" alt="Mapa de la red" loading="lazy"></button>
+          <figcaption><b>Mapa de la red</b> La red como un árbol: cada host bajo lo que lo aloja o de lo que depende.</figcaption>
+        </figure>
+        <figure class="gal-item">
+          <button class="gal-open" type="button" data-gal-open="5" aria-label="Ampliar: Contenedores"><img data-shot="../assets/shots/containers-en-" src="../assets/shots/containers-en-light-1440.webp" width="1440" height="900" alt="Contenedores" loading="lazy"></button>
+          <figcaption><b>Contenedores</b> Todos los contenedores de todos los hosts, primero los que necesitan atención.</figcaption>
+        </figure>
+        <figure class="gal-item">
+          <button class="gal-open" type="button" data-gal-open="6" aria-label="Ampliar: Insights"><img data-shot="../assets/shots/insights-en-" src="../assets/shots/insights-en-light-1440.webp" width="1440" height="900" alt="Insights" loading="lazy"></button>
+          <figcaption><b>Insights</b> Cómo se comportaron los incidentes en el período, frente al anterior.</figcaption>
+        </figure>
+        <figure class="gal-item">
+          <button class="gal-open" type="button" data-gal-open="7" aria-label="Ampliar: Disponibilidad"><img data-shot="../assets/shots/availability-en-" src="../assets/shots/availability-en-light-1440.webp" width="1440" height="900" alt="Disponibilidad" loading="lazy"></button>
+          <figcaption><b>Disponibilidad</b> Cuánto tiempo estuvo arriba cada host y cada comprobación, con informe en PDF o CSV.</figcaption>
+        </figure>
+    </div>
+  </div>
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lb-cap">
+    <div class="lb-bar"><p id="lb-cap"></p><div class="seg" role="group" aria-label="Tema de las pantallas"><button type="button" data-gal-theme="light" aria-pressed="true">Claro</button><button type="button" data-gal-theme="dark" aria-pressed="false">Oscuro</button></div><button class="lb-close" type="button" aria-label="Cerrar">✕</button></div>
+    <div class="lb-stage"><button class="lb-step" type="button" data-lb-step="-1" aria-label="Pantalla anterior">←</button><img id="lb-img" alt=""><button class="lb-step" type="button" data-lb-step="1" aria-label="Pantalla siguiente">→</button></div>
+  </dialog>
 </section>
 
 <section class="sec" id="more" aria-labelledby="h-more">
@@ -283,9 +335,9 @@
     <div class="stack">
       <div class="code">
         <div class="code-head"><span>La demo</span><button class="copy-btn" type="button" data-copy="cmd-demo" data-done="Copiado">Copiar</button></div>
-<pre id="cmd-demo"><code><span class="c"># el servidor de la última versión (amd64 o arm64)</span>
-chmod +x epiak-linux-amd64
-./epiak-linux-amd64 demo</code></pre>
+<pre id="cmd-demo" tabindex="0"><code><span class="c"># descarga el servidor de la última versión, comprueba su checksum y arranca el demo (Linux, amd64 o arm64)</span>
+curl -fsSL https://epiak-project.rafalab.dev/demo.sh | sh</code></pre>
+        <p class="code-note">Abre la dirección que aparece y entra con la contraseña mostrada. Ctrl+C detiene el demo y borra todo.</p>
       </div>
       <div class="code">
         <div class="code-head"><span>Un contenedor</span><button class="copy-btn" type="button" data-copy="cmd-docker" data-done="Copiado">Copiar</button></div>
@@ -319,6 +371,6 @@ chmod +x epiak-linux-amd64
   <div class="wrap" style="margin-top:14px"><small>Cada imagen de esta página es una pantalla de epiak demo, cuyo homelab es generado.</small></div>
 </footer>
 
-<script src="../assets/site.js?v=48396a65e1" defer></script>
+<script src="../assets/site.js?v=0cf7eca756" defer></script>
 </body>
 </html>

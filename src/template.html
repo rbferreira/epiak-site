@@ -42,6 +42,7 @@
     <nav class="nav" id="nav" aria-label="{{nav.label}}">
       <a href="#light">{{nav.light}}</a>
       <a href="#features">{{nav.features}}</a>
+      <a href="#screens">{{nav.screens}}</a>
       <a href="#ai">{{nav.ai}}</a>
       <a href="#plugins">{{nav.plugins}}</a>
       <a href="#try">{{nav.try}}</a>
@@ -70,6 +71,7 @@
 <nav class="sheet" id="sheet" aria-label="{{nav.label}}" hidden>
   <a href="#light">{{nav.light}}</a>
   <a href="#features">{{nav.features}}</a>
+  <a href="#screens">{{nav.screens}}</a>
   <a href="#ai">{{nav.ai}}</a>
   <a href="#plugins">{{nav.plugins}}</a>
   <a href="#try">{{nav.try}}</a>
@@ -152,6 +154,56 @@
       <article class="panel card"><h3>{{feat.f9.t}}</h3><p>{{feat.f9.p}}</p><div class="tags"><span class="tag">2FA</span><span class="tag">S3</span><span class="tag">SFTP</span><span class="tag">YAML</span></div></article>
     </div>
   </div>
+</section>
+
+<section class="sec" id="screens" aria-labelledby="h-screens">
+  <div class="wrap">
+    <p class="eyebrow">{{screens.eyebrow}}</p>
+    <h2 id="h-screens">{{screens.title}}</h2>
+    <p class="lead">{{screens.lead}}</p>
+    <div class="gal-tools">
+      <div class="seg" role="group" aria-label="{{screens.theme_label}}"><button type="button" data-gal-theme="light" aria-pressed="true">{{screens.light}}</button><button type="button" data-gal-theme="dark" aria-pressed="false">{{screens.dark}}</button></div>
+      <div class="gal-steps"><button type="button" data-gal-step="-1" aria-label="{{screens.prev}}">←</button><button type="button" data-gal-step="1" aria-label="{{screens.next}}">→</button></div>
+    </div>
+    <div class="gal" data-gal tabindex="0" role="region" aria-label="{{screens.title}}">
+        <figure class="gal-item">
+          <button class="gal-open" type="button" data-gal-open="0" aria-label="{{screens.open}}: {{screens.overview.t}}"><img data-shot="{{base}}assets/shots/overview-{{shot}}-" src="{{base}}assets/shots/overview-{{shot}}-light-1440.webp" width="1440" height="900" alt="{{screens.overview.t}}" loading="lazy"></button>
+          <figcaption><b>{{screens.overview.t}}</b> {{screens.overview.d}}</figcaption>
+        </figure>
+        <figure class="gal-item">
+          <button class="gal-open" type="button" data-gal-open="1" aria-label="{{screens.open}}: {{screens.incident.t}}"><img data-shot="{{base}}assets/shots/incident-{{shot}}-" src="{{base}}assets/shots/incident-{{shot}}-light-1440.webp" width="1440" height="900" alt="{{screens.incident.t}}" loading="lazy"></button>
+          <figcaption><b>{{screens.incident.t}}</b> {{screens.incident.d}}</figcaption>
+        </figure>
+        <figure class="gal-item">
+          <button class="gal-open" type="button" data-gal-open="2" aria-label="{{screens.open}}: {{screens.hosts.t}}"><img data-shot="{{base}}assets/shots/hosts-{{shot}}-" src="{{base}}assets/shots/hosts-{{shot}}-light-1440.webp" width="1440" height="900" alt="{{screens.hosts.t}}" loading="lazy"></button>
+          <figcaption><b>{{screens.hosts.t}}</b> {{screens.hosts.d}}</figcaption>
+        </figure>
+        <figure class="gal-item">
+          <button class="gal-open" type="button" data-gal-open="3" aria-label="{{screens.open}}: {{screens.host.t}}"><img data-shot="{{base}}assets/shots/host-{{shot}}-" src="{{base}}assets/shots/host-{{shot}}-light-1440.webp" width="1440" height="900" alt="{{screens.host.t}}" loading="lazy"></button>
+          <figcaption><b>{{screens.host.t}}</b> {{screens.host.d}}</figcaption>
+        </figure>
+        <figure class="gal-item">
+          <button class="gal-open" type="button" data-gal-open="4" aria-label="{{screens.open}}: {{screens.map.t}}"><img data-shot="{{base}}assets/shots/map-{{shot}}-" src="{{base}}assets/shots/map-{{shot}}-light-1440.webp" width="1440" height="900" alt="{{screens.map.t}}" loading="lazy"></button>
+          <figcaption><b>{{screens.map.t}}</b> {{screens.map.d}}</figcaption>
+        </figure>
+        <figure class="gal-item">
+          <button class="gal-open" type="button" data-gal-open="5" aria-label="{{screens.open}}: {{screens.containers.t}}"><img data-shot="{{base}}assets/shots/containers-{{shot}}-" src="{{base}}assets/shots/containers-{{shot}}-light-1440.webp" width="1440" height="900" alt="{{screens.containers.t}}" loading="lazy"></button>
+          <figcaption><b>{{screens.containers.t}}</b> {{screens.containers.d}}</figcaption>
+        </figure>
+        <figure class="gal-item">
+          <button class="gal-open" type="button" data-gal-open="6" aria-label="{{screens.open}}: {{screens.insights.t}}"><img data-shot="{{base}}assets/shots/insights-{{shot}}-" src="{{base}}assets/shots/insights-{{shot}}-light-1440.webp" width="1440" height="900" alt="{{screens.insights.t}}" loading="lazy"></button>
+          <figcaption><b>{{screens.insights.t}}</b> {{screens.insights.d}}</figcaption>
+        </figure>
+        <figure class="gal-item">
+          <button class="gal-open" type="button" data-gal-open="7" aria-label="{{screens.open}}: {{screens.availability.t}}"><img data-shot="{{base}}assets/shots/availability-{{shot}}-" src="{{base}}assets/shots/availability-{{shot}}-light-1440.webp" width="1440" height="900" alt="{{screens.availability.t}}" loading="lazy"></button>
+          <figcaption><b>{{screens.availability.t}}</b> {{screens.availability.d}}</figcaption>
+        </figure>
+    </div>
+  </div>
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lb-cap">
+    <div class="lb-bar"><p id="lb-cap"></p><div class="seg" role="group" aria-label="{{screens.theme_label}}"><button type="button" data-gal-theme="light" aria-pressed="true">{{screens.light}}</button><button type="button" data-gal-theme="dark" aria-pressed="false">{{screens.dark}}</button></div><button class="lb-close" type="button" aria-label="{{screens.close}}">✕</button></div>
+    <div class="lb-stage"><button class="lb-step" type="button" data-lb-step="-1" aria-label="{{screens.prev}}">←</button><img id="lb-img" alt=""><button class="lb-step" type="button" data-lb-step="1" aria-label="{{screens.next}}">→</button></div>
+  </dialog>
 </section>
 
 <section class="sec" id="more" aria-labelledby="h-more">
@@ -283,9 +335,9 @@
     <div class="stack">
       <div class="code">
         <div class="code-head"><span>{{try.demo_title}}</span><button class="copy-btn" type="button" data-copy="cmd-demo" data-done="{{try.copied}}">{{try.copy}}</button></div>
-<pre id="cmd-demo"><code><span class="c"># {{try.demo_comment}}</span>
-chmod +x epiak-linux-amd64
-./epiak-linux-amd64 demo</code></pre>
+<pre id="cmd-demo" tabindex="0"><code><span class="c"># {{try.demo_comment}}</span>
+curl -fsSL https://epiak-project.rafalab.dev/demo.sh | sh</code></pre>
+        <p class="code-note">{{try.demo_after}}</p>
       </div>
       <div class="code">
         <div class="code-head"><span>{{try.docker_title}}</span><button class="copy-btn" type="button" data-copy="cmd-docker" data-done="{{try.copied}}">{{try.copy}}</button></div>
