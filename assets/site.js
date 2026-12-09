@@ -4,7 +4,6 @@
   "use strict";
   var root = document.documentElement;
   var KEY = "epiak-site.theme";
-  var order = ["system", "light", "dark"];
 
   function read() {
     try { return localStorage.getItem(KEY) || "system"; } catch (e) { return "system"; }
@@ -12,11 +11,9 @@
   function apply(theme) {
     if (theme === "light" || theme === "dark") root.setAttribute("data-theme", theme);
     else root.removeAttribute("data-theme");
-    var btn = document.querySelector(".theme-btn");
-    if (btn) {
-      btn.setAttribute("data-mode", theme);
-      var label = btn.getAttribute("data-label-" + theme);
-      if (label) { btn.setAttribute("aria-label", label); btn.setAttribute("title", label); }
+    var btns = document.querySelectorAll("[data-theme-set]");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-theme-set") === theme ? "true" : "false");
     }
   }
   apply(read());
@@ -25,10 +22,15 @@
     var t = ev.target.closest ? ev.target.closest("button, a") : null;
     if (!t) return;
 
-    if (t.classList.contains("theme-btn")) {
-      var next = order[(order.indexOf(read()) + 1) % order.length];
+    if (t.hasAttribute("data-theme-set")) {
+      var next = t.getAttribute("data-theme-set");
       try { if (next === "system") localStorage.removeItem(KEY); else localStorage.setItem(KEY, next); } catch (e) {}
       apply(next);
+      return;
+    }
+    if (t.classList.contains("rot-pause")) {
+      rot.paused = !rot.paused;
+      t.textContent = t.getAttribute(rot.paused ? "data-label-play" : "data-label-pause");
       return;
     }
 
@@ -64,6 +66,41 @@
       if (c) decide(c, "waiting");
     }
   });
+
+  // The changing word of the headline: one word at a time, every 2.6 s, while the headline is on
+  // screen and the page is visible; resting under reduced motion, on hover and when paused.
+  var rot = { paused: false, hover: false, seen: true };
+  (function () {
+    var box = document.querySelector("[data-rot]");
+    if (!box) return;
+    var words = box.children;
+    if (words.length < 2) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var b = document.querySelector(".rot-pause");
+      if (b) b.hidden = true;
+      return;
+    }
+    var h1 = box.closest("h1");
+    if (h1) {
+      h1.addEventListener("mouseenter", function () { rot.hover = true; });
+      h1.addEventListener("mouseleave", function () { rot.hover = false; });
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (e) { rot.seen = e[0].isIntersecting; }).observe(box);
+    }
+    var i = 0;
+    setInterval(function () {
+      if (rot.paused || rot.hover || !rot.seen || document.hidden) return;
+      var cur = words[i];
+      var next = words[(i + 1) % words.length];
+      cur.classList.remove("on");
+      cur.classList.add("out");
+      next.classList.remove("out");
+      next.classList.add("on");
+      setTimeout(function () { cur.classList.remove("out"); }, 650);
+      i = (i + 1) % words.length;
+    }, 2600);
+  })();
 
   function closeSheet() {
     var sheet = document.getElementById("sheet");

@@ -39,7 +39,13 @@ def main() -> int:
     for code, lang, folder, base, shot, locale in LANGS:
         words = json.loads((ROOT / f"src/i18n/{code}.json").read_text(encoding="utf-8"))
         path = f"/{folder}/" if folder else "/"
-        values = {k: html.escape(v, quote=True) for k, v in words.items()}
+        values = {k: html.escape(v, quote=True) for k, v in words.items() if k != "hero.words"}
+        # The changing word of the headline: one span per word, the first one shown.
+        rot = []
+        for i, w in enumerate(words["hero.words"].split("|")):
+            cls = ' class="on"' if i == 0 else ""
+            rot.append(f"<span{cls}>{html.escape(w)}</span>")
+        values["hero.rot"] = "".join(rot)
         values.update({
             "lang": lang, "code": code, "base": base, "home": base or "./", "shot": shot,
             "site": SITE, "url": SITE + path, "og_locale": locale, "rev": version,
@@ -50,7 +56,7 @@ def main() -> int:
         if missing:
             print(f"{code}: missing {', '.join(missing)}", file=sys.stderr)
             return 1
-        unused = sorted(set(words) - keys)
+        unused = sorted(set(words) - keys - {"hero.words"})
         if unused:
             print(f"{code}: unused {', '.join(unused)}", file=sys.stderr)
             return 1
