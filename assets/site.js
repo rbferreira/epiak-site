@@ -102,7 +102,7 @@
       cur.classList.add("out");
       next.classList.remove("out");
       next.classList.add("on");
-      setTimeout(function () { cur.classList.remove("out"); }, 650);
+      setTimeout(function () { cur.classList.remove("out"); }, 700); // back above, out of sight, after the push
       i = (i + 1) % words.length;
     }, 2600);
   })();
